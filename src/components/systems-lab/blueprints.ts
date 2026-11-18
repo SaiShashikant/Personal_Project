@@ -1,8 +1,8 @@
 export interface ProjectSkill {
   id: string;
   name: string;
-  category: "Agentic AI" | "Retrieval & RAG" | "Distributed Systems" | "Observability & Evals" | "Cloud & DevOps";
-  level: "Core Architecture" | "Production Hardened" | "Protocol Spec";
+  category: "Agentic AI" | "Retrieval & RAG" | "Distributed Systems" | "Observability & Evals" | "Cloud & DevOps" | "Frontend" | "Backend";
+  level: "Core Architecture" | "Production Hardened" | "Protocol Spec" | "Main work" | "Small part";
   offset: [number, number, number];
   color: string;
   description: string;
