@@ -82,8 +82,8 @@ export const BentoGridItem = ({
     spareImg?: string;
 }) => {
 
-    const leftLists = ["ReactJS", "NextJS", "TypeScript"];
-    const rightLists = ["NestJS", "FastAPI", "Azure"];
+    const leftLists = ["Next.js", "React", "TypeScript"];
+    const rightLists = ["NestJS", "FastAPI", "GCP"];
     const [copied, setCopied] = useState(false);
 
     const handleCopy = () => {

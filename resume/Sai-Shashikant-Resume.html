@@ -69,6 +69,8 @@
 
     .contact a:hover { text-decoration: underline; }
 
+    .contact .sep { margin: 0 0.35rem; }
+
     .header {
       display: flex;
       justify-content: space-between;
@@ -205,28 +207,70 @@
     }
 
     @media (max-width: 700px) {
+      body {
+        font-size: 15px;
+        line-height: 1.45;
+        background: #fff;
+      }
+
       .page {
         width: auto;
         min-height: 0;
-        margin: 0.4rem;
-        padding: 1rem 0.9rem;
+        margin: 0;
+        padding: 1rem 1rem 2rem;
+        border: none;
       }
 
-      .print-hint {
-        padding: 0.5rem 0.9rem;
+      .print-hint { display: none; }
+
+      h1 { font-size: 1.55rem; }
+      .title { font-size: 1rem; }
+      .contact {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+        font-size: 0.92rem;
+        line-height: 1.4;
       }
+      .contact .sep { display: none; }
+      h2 { font-size: 0.8rem; margin-top: 1.15rem; }
+      .summary,
+      .company,
+      .dates,
+      .tech,
+      .skills,
+      .edu-row,
+      li { font-size: 0.95rem; }
+      .job-header h3,
+      .project-entry h3 { font-size: 1.05rem; }
 
       .header {
         flex-direction: column-reverse;
         align-items: flex-start;
       }
 
+      .photo { width: 4.25rem; }
+
       .edu-row,
       .job-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.08in;
+        gap: 0.15rem;
       }
+
+      .skills,
+      .skills tbody,
+      .skills tr,
+      .skills th,
+      .skills td {
+        display: block;
+        width: auto;
+        white-space: normal;
+      }
+
+      .skills th { padding: 0.55rem 0 0; }
+      .skills td { padding: 0 0 0.15rem; }
     }
 
     @media print {
@@ -268,11 +312,15 @@
         <h1>D S N Shashikant</h1>
         <p class="title">Full Stack + AI Engineer</p>
         <p class="contact">
-          Email: <a href="mailto:saishashikant4@gmail.com">saishashikant4@gmail.com</a>
-          &nbsp;•&nbsp; Phone: <a href="tel:+918109710677">+91 81097 10677</a>
-          &nbsp;•&nbsp; <a href="https://saishashikant-2101e.web.app" target="_blank" rel="noreferrer">Portfolio</a>
-          &nbsp;•&nbsp; <a href="https://www.linkedin.com/in/shashikant987" target="_blank" rel="noreferrer">linkedin.com/in/shashikant987</a>
-          &nbsp;•&nbsp; <a href="https://github.com/SaiShashikant" target="_blank" rel="noreferrer">github.com/SaiShashikant</a>
+          <span>Email: <a href="mailto:saishashikant4@gmail.com">saishashikant4@gmail.com</a></span>
+          <span class="sep">•</span>
+          <span>Phone: <a href="tel:+918109710677">+91 81097 10677</a></span>
+          <span class="sep">•</span>
+          <a href="https://saishashikant-2101e.web.app" target="_blank" rel="noreferrer">saishashikant-2101e.web.app</a>
+          <span class="sep">•</span>
+          <a href="https://www.linkedin.com/in/shashikant987" target="_blank" rel="noreferrer">linkedin.com/in/shashikant987</a>
+          <span class="sep">•</span>
+          <a href="https://github.com/SaiShashikant" target="_blank" rel="noreferrer">github.com/SaiShashikant</a>
         </p>
       </div>
       <img class="photo" src="photo.jpg" alt="D S N Shashikant" />

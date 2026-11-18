@@ -15,12 +15,14 @@ export default function Home() {
             <div className="max-w-7xl w-full">
                 <FloatingNav navItems={navItems}/>
                 <Hero/>
-                <Grid/>
-                <RecentProjects/>
-                <Experience/>
-                <Testimonials/>
-                <Approach/>
-                <Footer/>
+                <div className="relative z-10">
+                    <Grid/>
+                    <RecentProjects/>
+                    <Experience/>
+                    <Testimonials/>
+                    <Approach/>
+                    <Footer/>
+                </div>
             </div>
         </main>
     );

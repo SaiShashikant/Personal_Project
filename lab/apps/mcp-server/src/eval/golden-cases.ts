@@ -1,0 +1,61 @@
+export interface GoldenCase {
+  id: string;
+  query: string;
+  fact: string;
+}
+
+export const FAITHFULNESS_THRESHOLD = 0.88;
+export const RELEVANCE_THRESHOLD = 0.85;
+
+export const goldenCases: GoldenCase[] = [
+  ['01', 'PostgresSaver', 'PostgresSaver'],
+  ['02', 'interrupt()', 'interrupt()'],
+  ['03', 'Mcp-Method', 'Mcp-Method'],
+  ['04', 'Mcp-Name', 'Mcp-Name'],
+  ['05', 'book_intro_call', 'book_intro_call'],
+  ['06', 'search_architecture_docs', 'search_architecture_docs'],
+  ['07', 'get_system_benchmarks', 'get_system_benchmarks'],
+  ['08', 'text-embedding-004', 'text-embedding-004'],
+  ['09', 'bge-reranker-v2-m3', 'bge-reranker-v2-m3'],
+  ['10', 'portfolio-hybrid', 'portfolio-hybrid'],
+  ['11', 'dotproduct', 'dotproduct'],
+  ['12', 'Recall@5', 'Recall@5'],
+  ['13', 'traceparent', 'traceparent'],
+  ['14', 'Langfuse Cloud v4', 'Langfuse Cloud v4'],
+  ['15', 'SEG-PACE', 'SEG-PACE'],
+  ['16', 'kovaad.ai', 'kovaad.ai'],
+  ['17', 'Cloud Run', 'Cloud Run'],
+  ['18', 'Upstash Redis', 'Upstash Redis'],
+  ['19', 'Pinecone', 'Pinecone'],
+  ['20', 'Supabase', 'Supabase'],
+  ['21', 'Annotation.Root', 'Annotation.Root'],
+  ['22', 'messagesStateReducer', 'messagesStateReducer'],
+  ['23', 'JSON Schema Draft 2020-12', 'JSON Schema Draft 2020-12'],
+  ['24', 'alpha = 0.5', 'alpha = 0.5'],
+  ['25', 'top-25', 'top-25'],
+  ['26', 'top-5', 'top-5'],
+  ['27', 'faithfulness', '0.88'],
+  ['28', 'Answer Relevance', '0.85'],
+  ['29', '₹400', '₹400'],
+  ['30', '₹350', '₹350'],
+  ['31', '768-dimensional', '768-dimensional'],
+  ['32', 'BM25', 'BM25'],
+  ['33', '15 requests per IP per hour', '15 requests per IP per hour'],
+  ['34', '429 Too Many Requests', '429 Too Many Requests'],
+  ['35', 'min-instances = 0', 'min-instances = 0'],
+  ['36', 'Secret Manager', 'Secret Manager'],
+  ['37', 'exponential backoff', 'exponential backoff'],
+  ['38', 'base delay 200ms', 'base delay 200ms'],
+  ['39', '50,000 trace units', '50,000 trace units'],
+  ['40', '100 GB Bandwidth', '100 GB Bandwidth'],
+  ['41', 'gemini-2.5-flash', 'gemini-2.5-flash'],
+  ['42', 'SN770', 'SN770'],
+  ['43', 'Mcp-Session-Id', 'Mcp-Session-Id'],
+  ['44', 'thread_id', 'thread_id'],
+  ['45', 'AgentNodeBadge', 'AgentNodeBadge'],
+  ['46', 'Command({ resume: true })', 'Command({ resume: true })'],
+  ['47', '99.9%', '99.9%'],
+  ['48', '120MB', '120MB'],
+  ['49', 'RSK-01', 'RSK-01'],
+  ['50', 'NFR-3.2', 'NFR-3.2'],
+].map(([id, query, fact]) => ({ id, query, fact }));

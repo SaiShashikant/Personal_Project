@@ -1,9 +1,13 @@
 import {execFileSync} from "node:child_process";
-import {existsSync, readFileSync} from "node:fs";
+import {copyFileSync, existsSync, mkdirSync, readFileSync} from "node:fs";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const resumeDir = path.join(root, "public/resume");
+mkdirSync(resumeDir, {recursive: true});
+copyFileSync(path.join(root, "resume/Sai-Shashikant-Resume.html"), path.join(resumeDir, "Sai-Shashikant-Resume.html"));
+copyFileSync(path.join(root, "resume/photo.jpg"), path.join(resumeDir, "photo.jpg"));
 const source = pathToFileURL(path.join(root, "resume/Sai-Shashikant-Resume.html")).href;
 const chrome = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 

@@ -1,0 +1,26 @@
+{
+  "name": "mcp-server",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/protocol.spec.ts src/retrieval/retrieval.spec.ts src/retrieval/recall.spec.ts src/server.spec.ts src/ingest.spec.ts src/eval/score.spec.ts src/eval/judge.spec.ts src/queue/index-queue.spec.ts",
+    "worker": "tsx src/worker.ts",
+    "eval": "tsx src/eval/run.ts",
+    "ingest": "tsx src/ingest.ts"
+  },
+  "dependencies": {
+    "@sai/shared-types": "workspace:*",
+    "bullmq": "^6.7.6",
+    "ioredis": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.0"
+  }
+}

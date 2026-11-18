@@ -3,7 +3,7 @@
 **Full Stack + AI Engineer**
 
 [saishashikant4@gmail.com](mailto:saishashikant4@gmail.com) · [+91 81097 10677](tel:+918109710677)  
-[Portfolio](https://portfolio-saishashikants-projects.vercel.app/) · [linkedin.com/in/shashikant987](https://www.linkedin.com/in/shashikant987) · [github.com/SaiShashikant](https://github.com/SaiShashikant)
+[Portfolio](https://saishashikant-2101e.web.app) · [linkedin.com/in/shashikant987](https://www.linkedin.com/in/shashikant987) · [github.com/SaiShashikant](https://github.com/SaiShashikant)
 
 ---
 

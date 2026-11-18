@@ -29,7 +29,12 @@ export default function ResumePage() {
                     </a>
                 </div>
             </header>
-            <section className="mx-auto max-w-4xl px-5 py-8">
+            <iframe
+                title="Resume"
+                src="/resume/Sai-Shashikant-Resume.html"
+                className="block h-[calc(100dvh-4.25rem)] w-full border-0 bg-white md:hidden"
+            />
+            <section className="mx-auto hidden max-w-4xl px-5 py-8 md:block">
                 <ResumeViewer file={resumeFile.path}/>
             </section>
         </main>

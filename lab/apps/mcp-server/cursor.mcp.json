@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "sai-ai-systems-lab": {
+      "url": "http://localhost:5001/mcp"
+    }
+  }
+}

@@ -9,14 +9,15 @@ export const navItems = [
     {name: "Testimonials", link: "/#testimonials"},
     {name: "Contact", link: "/#contact"},
     {name: "Resume", link: "/resume"},
+    {name: "Control Room", link: "/systems-lab"},
 ];
 
 export const gridItems = [
     {
         id: 1,
-        title: "Focused on Delivering High-Quality Web Solutions",
+        title: "Kovaad on the screen, NestJS behind it",
         description: "",
-        className: "lg:col-span-3 md:col-span-6 md:row-span-4 min-h-[24rem] sm:min-h-[28rem] lg:min-h-[60vh]",
+        className: "lg:col-span-3 md:col-span-6 md:row-span-4 min-h-[16rem] sm:min-h-[18rem] lg:min-h-[22rem]",
         imgClassName: "w-full h-full",
         titleClassName: "justify-end",
         img: "",
@@ -24,7 +25,7 @@ export const gridItems = [
     },
     {
         id: 2,
-        title: "I'm very flexible with time zone communications",
+        title: "Based in India, working hybrid",
         description: "",
         className: "lg:col-span-2 md:col-span-3 md:row-span-2",
         imgClassName: "",
@@ -35,7 +36,7 @@ export const gridItems = [
     {
         id: 3,
         title: "My tech stack",
-        description: "I constantly try to improve",
+        description: "Next.js, NestJS, FastAPI, and Google Cloud",
         className: "lg:col-span-2 md:col-span-3 md:row-span-2",
         imgClassName: "",
         titleClassName: "justify-center",
@@ -44,7 +45,7 @@ export const gridItems = [
     },
     {
         id: 4,
-        title: "Tech enthusiast with a passion for development.",
+        title: "LangGraph, search, and Cloud Run",
         description: "",
         className: "lg:col-span-2 md:col-span-3 md:row-span-1",
         imgClassName: "",
@@ -55,8 +56,8 @@ export const gridItems = [
 
     {
         id: 5,
-        title: "Currently shipping Kovaad features",
-        description: "The Inside Scoop",
+        title: "Shipping Kovaad since Oct 2020",
+        description: "Still on the product",
         className: "md:col-span-3 md:row-span-2",
         imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
         titleClassName: "justify-center md:justify-start lg:justify-center",
@@ -77,9 +78,18 @@ export const gridItems = [
 
 export const projects = [
     {
+        id: 3,
+        title: "Control Room",
+        des: "LangGraph chat over this resume, a stateless MCP server for tools, hybrid search, and Google Cloud Run.",
+        img: "/systems-lab.svg",
+        iconLists: ["/next.svg", "/ts.svg", "/dock.svg", "/cloud.svg", "/re.svg"],
+        link: "/systems-lab",
+        cta: "Open the project",
+    },
+    {
         id: 1,
         title: "Kovaad",
-        des: "AI training platform for specially abled children — therapists and guardians use LLM-powered sessions to build social awareness and emotion understanding. Built the Next.js app (app.kovaad.ai) and NestJS backends (auth, chats, users, payments, profile).",
+        des: "AI conversation training for children. Next.js app and NestJS services for chat, auth, payments, and real-time voice.",
         img: "/kovaad-logo.png",
         fit: "contain",
         iconLists: ["/next.svg", "/ts.svg", "/re.svg", "/tail.svg", "/dock.svg"],
@@ -89,7 +99,7 @@ export const projects = [
     {
         id: 2,
         title: "SEG-PACE",
-        des: "Price & Cost Evaluation platform — React/Vite frontend and FastAPI/PostgreSQL backend with Azure SSO for enterprise procurement analytics.",
+        des: "Manufacturing procurement, pricing, and finance. Sai built the React dashboard and made a little of the backend.",
         img: "/seg-pace.svg",
         fit: "contain",
         iconLists: ["/re.svg", "/ts.svg", "/tail.svg", "/dock.svg", "/cloud.svg"],
@@ -108,29 +118,29 @@ export const testimonials = [
 export const workExperience = [
     {
         id: 1,
-        title: "Next.js & TypeScript apps",
-        desc: "Built and shipped app-router products with typed components, SSR/CSR where needed, and solid DX.",
+        title: "Kovaad · Senior full-stack and AI",
+        desc: "Oct 2020 – present. Next.js app and NestJS services for Ko-VaaD, including chat, auth, payments, and real-time voice.",
         className: "md:col-span-2",
         thumbnail: "/exp1.svg",
     },
     {
         id: 2,
-        title: "NestJS / API backends",
-        desc: "Auth, chats, users, payments, and profile services with clear module boundaries.",
+        title: "SEG-PACE · Frontend contract",
+        desc: "Jan 2026 – Aug 2026, Vindago. React dashboard for procurement, pricing, and finance, and a little of the backend.",
         className: "md:col-span-2",
         thumbnail: "/exp2.svg",
     },
     {
         id: 3,
-        title: "React + Vite product UIs",
-        desc: "Enterprise dashboards with Microsoft SSO patterns and responsive, accessible UI.",
+        title: "Control Room",
+        desc: "LangGraph chat, a stateless MCP server, hybrid search, Postgres for the thread, and Google Cloud Run.",
         className: "md:col-span-2",
         thumbnail: "/exp3.svg",
     },
     {
         id: 4,
-        title: "Performance & reliability",
-        desc: "Faster loads, cleaner frontend issues, and shipping quality users notice.",
+        title: "The stack I ship with",
+        desc: "TypeScript, Next.js, React, NestJS, FastAPI, PostgreSQL, Redis, Docker, Google Cloud, and Azure.",
         className: "md:col-span-2",
         thumbnail: "/exp4.svg",
     },

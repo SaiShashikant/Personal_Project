@@ -1,12 +1,14 @@
 "use client";
-import React, {useState} from "react";
-import {AnimatePresence, motion, useMotionValueEvent, useScroll,} from "framer-motion";
+import React, {useEffect, useRef, useState} from "react";
+import {AnimatePresence, motion} from "framer-motion";
 import Link from "next/link";
+import {usePathname} from "next/navigation";
 import {cn} from "@/app/lib/utils";
 
 export const FloatingNav = ({
                                 navItems,
                                 className,
+                                alwaysVisible = false,
                             }: {
     navItems: {
         name: string;
@@ -15,55 +17,61 @@ export const FloatingNav = ({
         download?: string;
     }[];
     className?: string;
+    alwaysVisible?: boolean;
 }) => {
-    const { scrollYProgress } = useScroll();
+    const pathname = usePathname();
+    const previousScroll = useRef(0);
 
-    const [visible, setVisible] = useState(false);
+    const [visible, setVisible] = useState(true);
 
-    useMotionValueEvent(scrollYProgress, "change", (current) => {
-        // Check if current is not undefined and is a number
-        if (typeof current === "number") {
-            let direction = current! - scrollYProgress.getPrevious()!;
-
-            if (scrollYProgress.get() < 0.05) {
-                setVisible(false);
-            } else {
-                if (direction < 0) {
-                    setVisible(true);
-                } else {
-                    setVisible(false);
-                }
-            }
+    useEffect(() => {
+        if (alwaysVisible) {
+            return;
         }
-    });
+        const onScroll = () => {
+            const current = window.scrollY;
+            const previous = previousScroll.current;
+            previousScroll.current = current;
+            if (current < 48 || current < previous) {
+                setVisible(true);
+            } else {
+                setVisible(false);
+            }
+        };
+        previousScroll.current = window.scrollY;
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, [alwaysVisible]);
 
     return (
         <AnimatePresence mode="wait">
             <motion.div
                 initial={{
                     opacity: 1,
-                    y: -100,
+                    y: 0,
                 }}
                 animate={{
-                    y: visible ? 0 : -100,
-                    opacity: visible ? 1 : 0,
+                    y: alwaysVisible || visible ? 0 : -100,
+                    opacity: alwaysVisible || visible ? 1 : 0,
                 }}
                 transition={{
                     duration: 0.2,
                 }}
                 className={cn(
-                    "flex max-w-[calc(100vw-1.5rem)] sm:max-w-fit fixed top-4 sm:top-10 inset-x-0 mx-auto border bg-black-100 dark:border-white/[0.2] rounded-2xl shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-[5000] px-3 py-3 sm:px-8 sm:py-5 items-center justify-center gap-x-3 gap-y-1 sm:gap-4 flex-wrap border-white/[0.2]",
+                    "grid w-[calc(100vw-1rem)] grid-cols-3 justify-items-center gap-x-1 gap-y-0.5 rounded-2xl border border-white/[0.2] bg-black-100 px-2 py-1.5 fixed top-2 inset-x-0 mx-auto shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-[5000] sm:flex sm:w-auto sm:max-w-fit sm:items-center sm:justify-center sm:gap-4 sm:top-10 sm:px-8 sm:py-5 dark:border-white/[0.2]",
                     className
                 )}
             >
                 {navItems.map((navItem, idx: number) => {
+                    const active = !navItem.link.includes("#") && pathname === navItem.link;
                     const className = cn(
-                        "relative dark:text-neutral-50 items-center flex space-x-1 text-neutral-600 dark:hover:text-neutral-300 hover:text-neutral-500"
+                        "relative flex shrink-0 items-center justify-center space-x-1 rounded-full px-1 py-1 text-center text-neutral-600 hover:text-neutral-500 dark:hover:text-neutral-300 sm:px-0 sm:py-0",
+                        active ? "bg-white/10 text-purple dark:text-purple sm:bg-transparent" : "dark:text-neutral-50"
                     );
                     const label = (
                         <>
                             <span className="block sm:hidden">{navItem.icon}</span>
-                            <span className="text-xs sm:text-sm whitespace-nowrap !cursor-pointer">{navItem.name}</span>
+                            <span className="whitespace-nowrap text-[11px] leading-none sm:text-sm !cursor-pointer">{navItem.name}</span>
                         </>
                     );
                     if (navItem.download) {

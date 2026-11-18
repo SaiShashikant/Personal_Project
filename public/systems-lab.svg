@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" fill="none">
+  <rect width="1080" height="640" fill="#0c0e13"/>
+  <g stroke="#1a1e27" stroke-width="1">
+    <path d="M0 520 H1080"/>
+    <path d="M80 560 H1000"/>
+    <path d="M160 600 H920"/>
+    <path d="M540 460 V620"/>
+    <path d="M260 480 V620"/>
+    <path d="M820 480 V620"/>
+  </g>
+  <g>
+    <rect x="150" y="250" width="220" height="36" rx="6" fill="#12303a" stroke="#7dd3fc"/>
+    <text x="260" y="274" text-anchor="middle" fill="#7dd3fc" font-family="ui-sans-serif, system-ui" font-size="16" font-weight="700">Kovaad</text>
+    <rect x="150" y="298" width="104" height="32" rx="5" fill="#152028" stroke="#7dd3fc"/>
+    <rect x="266" y="298" width="104" height="32" rx="5" fill="#152028" stroke="#7dd3fc"/>
+    <rect x="150" y="340" width="104" height="32" rx="5" fill="#152028" stroke="#7dd3fc"/>
+    <rect x="266" y="340" width="104" height="32" rx="5" fill="#152028" stroke="#7dd3fc"/>
+    <rect x="150" y="382" width="104" height="32" rx="5" fill="#152028" stroke="#7dd3fc"/>
+    <rect x="266" y="382" width="104" height="32" rx="5" fill="#152028" stroke="#7dd3fc"/>
+    <ellipse cx="260" cy="470" rx="120" ry="14" stroke="#7dd3fc" stroke-opacity="0.7"/>
+  </g>
+  <g>
+    <rect x="430" y="210" width="220" height="36" rx="6" fill="#241c33" stroke="#c4b5fd"/>
+    <text x="540" y="234" text-anchor="middle" fill="#c4b5fd" font-family="ui-sans-serif, system-ui" font-size="16" font-weight="700">Control room</text>
+    <rect x="430" y="258" width="104" height="32" rx="5" fill="#1b1724" stroke="#c4b5fd"/>
+    <rect x="546" y="258" width="104" height="32" rx="5" fill="#1b1724" stroke="#c4b5fd"/>
+    <rect x="430" y="300" width="104" height="32" rx="5" fill="#1b1724" stroke="#c4b5fd"/>
+    <rect x="546" y="300" width="104" height="32" rx="5" fill="#1b1724" stroke="#c4b5fd"/>
+    <rect x="430" y="342" width="104" height="32" rx="5" fill="#1b1724" stroke="#c4b5fd"/>
+    <rect x="546" y="342" width="104" height="32" rx="5" fill="#1b1724" stroke="#c4b5fd"/>
+    <ellipse cx="540" cy="450" rx="120" ry="14" stroke="#c4b5fd" stroke-opacity="0.7"/>
+  </g>
+  <g>
+    <rect x="710" y="250" width="220" height="36" rx="6" fill="#33260f" stroke="#fbbf24"/>
+    <text x="820" y="274" text-anchor="middle" fill="#fbbf24" font-family="ui-sans-serif, system-ui" font-size="16" font-weight="700">SEG-PACE</text>
+    <rect x="710" y="298" width="104" height="32" rx="5" fill="#241c12" stroke="#fbbf24"/>
+    <rect x="826" y="298" width="104" height="32" rx="5" fill="#241c12" stroke="#fbbf24"/>
+    <rect x="710" y="340" width="104" height="32" rx="5" fill="#241c12" stroke="#fbbf24"/>
+    <rect x="826" y="340" width="104" height="32" rx="5" fill="#241c12" stroke="#fbbf24"/>
+    <rect x="710" y="382" width="220" height="32" rx="5" fill="#241c12" stroke="#fbbf24"/>
+    <ellipse cx="820" cy="470" rx="120" ry="14" stroke="#fbbf24" stroke-opacity="0.7"/>
+  </g>
+</svg>

@@ -2,6 +2,16 @@
 
 # dependencies
 /node_modules
+lab/**/node_modules
+lab/**/.next
+lab/**/dist
+lab/.turbo
+lab/**/.env
+lab/**/.env.*
+!lab/**/.env.example
+lab/**/*.tfstate
+lab/**/*.tfstate.*
+lab/**/.terraform/
 /.pnp
 .pnp.js
 .yarn/install-state.gz

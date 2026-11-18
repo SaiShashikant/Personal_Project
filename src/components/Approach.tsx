@@ -12,11 +12,9 @@ export const Approach = () => {
             </h1>
             <div className="my-20 flex flex-col lg:flex-row items-center justify-center gap-4 mx-auto px-8">
                 <Card
-                    title="Planning & Strategy"
+                    title="Design the system"
                     icon={<AceternityIcon order={"Phase 1"}/>}
-                    description="We'll collaborate to map out your website's goals, target audience,
-          and key functionalities. We'll discuss things like site structure,
-          navigation, and content requirements."
+                    description="Before the interface, I map the services, the data, and where it will run. Kovaad and this site run on Google Cloud. SEG-PACE runs on Azure."
                 >
                     <CanvasRevealEffect
                         animationSpeed={5.1}
@@ -24,11 +22,9 @@ export const Approach = () => {
                     />
                 </Card>
                 <Card
-                    title="Development & Progress Update"
+                    title="Build both sides"
                     icon={<AceternityIcon order={"Phase 2"}/>}
-                    description="Once we agree on the plan, I cue my lofi playlist and dive into
-          coding. From initial sketches to polished code, I keep you updated
-          every step of the way.">
+                    description="The screen is Next.js or React. The API is NestJS or FastAPI. I own how they talk, including auth, chat, and payments.">
                     <CanvasRevealEffect
                         animationSpeed={3}
                         containerClassName="bg-black"
@@ -40,11 +36,9 @@ export const Approach = () => {
                     />
                 </Card>
                 <Card
-                    title="Development & Launch"
+                    title="Add AI where it helps"
                     icon={<AceternityIcon order={"Phase 3"}/>}
-                    description="This is where the magic happens! Based on the approved design,
-          I'll translate everything into functional code, building your website
-          from the ground up."
+                    description="LangGraph for multi-step work, search that mixes meaning and keywords, and real-time voice. Then I keep the live system fast."
                 >
                     <CanvasRevealEffect
                         animationSpeed={3}
