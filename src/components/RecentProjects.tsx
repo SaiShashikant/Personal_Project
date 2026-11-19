@@ -1,17 +1,20 @@
 import {projects} from "@/app/lib/AppConstants";
 import {PinContainer} from "@/components/ui/3d-pin";
+import {Reveal, SectionScroll} from "@/components/ui/Motion";
 import {FaLocationArrow} from "react-icons/fa";
 
 export const RecentProjects = () => {
     return (
         <div className="py-20" id="projects">
-            <h1 className="heading">
-                A Small Selection of {' '}
-                <span className="text-purple ">Recent Projects</span>
-            </h1>
+            <SectionScroll>
+                <h1 className="heading">
+                    A Small Selection of {' '}
+                    <span className="accent-flow">Recent Projects</span>
+                </h1>
+            </SectionScroll>
             <div className="flex flex-wrap items-center justify-center p-4 gap-x-24 gap-y-8 mt-10">
-                {projects.map(({id, title, des, img, iconLists, link, cta, fit}) => (
-                    <div key={id}
+                {projects.map(({id, title, des, img, iconLists, link, cta, fit}, index) => (
+                    <Reveal key={id} delay={index * 0.12}
                          className="h-auto min-h-[28rem] sm:min-h-[36rem] lg:min-h-[32.5rem] flex items-center justify-center w-full max-w-[570px]">
                         <PinContainer title={link ? (cta ?? "Check Live Site") : undefined} href={link}>
                             <div
@@ -56,7 +59,7 @@ export const RecentProjects = () => {
                                 ) : null}
                             </div>
                         </PinContainer>
-                    </div>
+                    </Reveal>
                 ))}
             </div>
         </div>

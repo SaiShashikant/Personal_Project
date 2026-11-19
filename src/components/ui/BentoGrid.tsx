@@ -1,6 +1,7 @@
 'use client';
 
 import {cn} from "@/app/lib/utils";
+import {motion, useReducedMotion, useScroll, useTransform} from "framer-motion";
 import {BackgroundGradientAnimation} from "@/components/ui/GradientBg";
 import {GlobeDemo} from "@/components/ui/GridGlobe";
 import React, {useEffect, useRef, useState} from "react";
@@ -85,6 +86,12 @@ export const BentoGridItem = ({
     const leftLists = ["Next.js", "React", "TypeScript"];
     const rightLists = ["NestJS", "FastAPI", "GCP"];
     const [copied, setCopied] = useState(false);
+    const reduce = useReducedMotion();
+    const cardRef = useRef<HTMLDivElement>(null);
+    const {scrollYProgress} = useScroll({target: cardRef, offset: ["start 92%", "start 40%"]});
+    const enterY = useTransform(scrollYProgress, [0, 1], [64, 0]);
+    const enterOpacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
+    const enterScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
 
     const handleCopy = () => {
         navigator.clipboard.writeText('saishashikant4@gmail.com')
@@ -97,16 +104,19 @@ export const BentoGridItem = ({
     };
 
     return (
-        <div
+        <motion.div
+            ref={cardRef}
             className={cn(
                 "row-span-1 rounded-3xl relative overflow-hidden group/bento hover:shadow-xl transition duration-200 shadow-input dark:shadow-none justify-between flex flex-col space-y-4 border border-white/[0.1]",
                 className
             )}
             style={{
                 background: "rgb(4,7,29)",
-                backgroundColor:
-                    "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
+                y: reduce ? 0 : enterY,
+                opacity: reduce ? 1 : enterOpacity,
+                scale: reduce ? 1 : enterScale,
             }}
+            whileHover={reduce ? undefined : {y: -8, borderColor: "rgba(103,232,249,0.45)"}}
         >
 
             <div className={`${id === 6 ? "flex justify-center h-full" : "h-full"}`}>
@@ -196,6 +206,6 @@ export const BentoGridItem = ({
                     )}
                 </div>
             </div>
-        </div>
+        </motion.div>
     );
 };

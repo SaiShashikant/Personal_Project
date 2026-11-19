@@ -1,6 +1,6 @@
 "use client";
 import React, {useRef} from "react";
-import {motion, useAnimationFrame, useMotionTemplate, useMotionValue, useTransform,} from "framer-motion";
+import {motion, useAnimationFrame, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useTransform,} from "framer-motion";
 import {cn} from "@/app/lib/utils";
 
 export function Button({
@@ -11,6 +11,7 @@ export function Button({
                            borderClassName,
                            duration,
                            className,
+                           scroll = false,
                            ...otherProps
                        }: {
     borderRadius?: string;
@@ -20,16 +21,27 @@ export function Button({
     borderClassName?: string;
     duration?: number;
     className?: string;
+    scroll?: boolean;
     [key: string]: any;
 }) {
+    const reduce = useReducedMotion();
+    const cardRef = useRef<HTMLElement>(null);
+    const {scrollYProgress} = useScroll({target: cardRef, offset: ["start 95%", "start 50%"]});
+    const enterY = useTransform(scrollYProgress, [0, 1], [56, 0]);
+    const enterOpacity = useTransform(scrollYProgress, [0, 1], [0.25, 1]);
+    const MotionComponent = motion[Component as "button"];
+
     return (
-        <Component
+        <MotionComponent
+            ref={cardRef}
             className={cn(
                 "bg-transparent relative text-xl md:col-span-2 p-[1px] overflow-hidden ",
                 containerClassName
             )}
             style={{
                 borderRadius: borderRadius,
+                y: scroll && !reduce ? enterY : 0,
+                opacity: scroll && !reduce ? enterOpacity : 1,
             }}
             {...otherProps}
         >
@@ -58,7 +70,7 @@ export function Button({
             >
                 {children}
             </div>
-        </Component>
+        </MotionComponent>
     );
 }
 

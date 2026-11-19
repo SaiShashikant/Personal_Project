@@ -3,14 +3,18 @@ import React from "react";
 
 import {AnimatePresence, motion} from "framer-motion";
 import {CanvasRevealEffect} from "@/components/ui/CanvasRevealEffect";
+import {Reveal, SectionScroll} from "@/components/ui/Motion";
 
 export const Approach = () => {
     return (
         <section className="w-full py-20">
-            <h1 className="heading">
-                My <span className="text-purple"> approach</span>
-            </h1>
+            <SectionScroll>
+                <h1 className="heading">
+                    My <span className="accent-flow"> approach</span>
+                </h1>
+            </SectionScroll>
             <div className="my-20 flex flex-col lg:flex-row items-center justify-center gap-4 mx-auto px-8">
+                <Reveal distance={120} className="w-full max-w-sm">
                 <Card
                     title="Design the system"
                     icon={<AceternityIcon order={"Phase 1"}/>}
@@ -21,6 +25,8 @@ export const Approach = () => {
                         containerClassName="bg-emerald-900"
                     />
                 </Card>
+                </Reveal>
+                <Reveal distance={140} className="w-full max-w-sm">
                 <Card
                     title="Build both sides"
                     icon={<AceternityIcon order={"Phase 2"}/>}
@@ -35,6 +41,8 @@ export const Approach = () => {
                         dotSize={2}
                     />
                 </Card>
+                </Reveal>
+                <Reveal distance={160} className="w-full max-w-sm">
                 <Card
                     title="Add AI where it helps"
                     icon={<AceternityIcon order={"Phase 3"}/>}
@@ -46,6 +54,7 @@ export const Approach = () => {
                         colors={[[125, 211, 252]]}
                     />
                 </Card>
+                </Reveal>
             </div>
         </section>
     );

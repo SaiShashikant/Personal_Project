@@ -83,7 +83,30 @@
         @apply font-bold text-3xl sm:text-4xl md:text-5xl text-center text-balance;
     }
 
+    .accent-flow {
+        background-image: linear-gradient(110deg, #e9d5ff, #67e8f9, #f9a8d4, #a3e635, #e9d5ff);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: accent-flow 8s linear infinite;
+    }
+
     .black-gradient {
         background: linear-gradient(90deg, #161a31 0%, #06091f 100%);
+    }
+}
+
+@keyframes accent-flow {
+    to {
+        background-position: 220% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .accent-flow {
+        animation: none;
+        color: #cbacf9;
+        background-image: none;
     }
 }

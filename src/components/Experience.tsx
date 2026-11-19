@@ -1,16 +1,17 @@
 import {workExperience} from "@/app/lib/AppConstants";
+import {AnimatedHeading} from "@/components/ui/Motion";
 import {Button} from "./ui/MovingBorders";
 
 export const Experience = () => {
     return (
         <div className="py-20" id="experience">
-            <h1 className="heading">
+            <AnimatedHeading>
                 My
-                <span className="text-purple "> work experience</span>
-            </h1>
+                <span className="accent-flow"> work experience</span>
+            </AnimatedHeading>
             <div className="w-full mt-12 grid lg:grid-cols-4 grid-cols-1 gap-10">
                 {workExperience.map((card) => (
-                    <Button key={card.id} borderRadius="1.75rem"
+                    <Button key={card.id} scroll borderRadius="1.75rem"
                             className="flex-1 text-white border-neutral-100 dark:border-slate-800 "
                             duration={Math.floor(Math.random() * 1000 + 1000)}>
                         <div className="flex lg:flex-row flex-col lg:items-center p-3 py-6 md:p-5 lg:p-10 gap-2">

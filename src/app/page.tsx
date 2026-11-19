@@ -10,19 +10,16 @@ import {Testimonials} from "@/components/Testimonials";
 
 export default function Home() {
     return (
-        <main className="relative bg-black-100 flex justify-center items-center
-                flex-col overflow-clip mx-auto sm:px-10 px-5">
-            <div className="max-w-7xl w-full">
-                <FloatingNav navItems={navItems}/>
-                <Hero/>
-                <div className="relative z-10">
+        <main className="relative flex flex-col overflow-clip bg-black-100">
+            <FloatingNav navItems={navItems}/>
+            <Hero/>
+            <div className="relative z-10 mx-auto w-full max-w-7xl bg-black-100 px-5 pt-8 sm:px-10">
                     <Grid/>
                     <RecentProjects/>
                     <Experience/>
                     <Testimonials/>
                     <Approach/>
                     <Footer/>
-                </div>
             </div>
         </main>
     );
