@@ -27,11 +27,6 @@ export const FloatingNav = ({
     const pinToken = useRef(0);
 
     const [visible, setVisible] = useState(true);
-    const [open, setOpen] = useState(false);
-
-    useEffect(() => {
-        setOpen(false);
-    }, [pathname]);
 
     useEffect(() => {
         if (locked) {
@@ -53,7 +48,7 @@ export const FloatingNav = ({
         return () => window.removeEventListener("scroll", onScroll);
     }, [locked]);
 
-    const shown = locked || visible || open;
+    const shown = locked || visible;
 
     const scrollToItem = (link: string) => {
         const hash = link.slice(link.indexOf("#") + 1);
@@ -91,19 +86,16 @@ export const FloatingNav = ({
         window.history.pushState(null, "", `/#${hash}`);
     };
 
-    const links = (stacked: boolean) => navItems.map((navItem, idx: number) => {
+    const links = navItems.map((navItem, idx: number) => {
         const active = !navItem.link.includes("#") && pathname === navItem.link;
         const itemClass = cn(
-            "relative flex items-center text-neutral-50",
-            stacked
-                ? "border-b border-white/10 px-1 py-3.5 text-base last:border-b-0"
-                : "shrink-0 justify-center text-sm",
+            "relative flex shrink-0 items-center justify-center text-[10px] leading-none text-neutral-50 sm:text-sm",
             active && "text-purple"
         );
         const label = <span className="whitespace-nowrap">{navItem.name}</span>;
         if (navItem.download) {
             return (
-                <a key={`link=${idx}`} href={navItem.link} download={navItem.download} className={itemClass} onClick={() => setOpen(false)}>
+                <a key={`link=${idx}`} href={navItem.link} download={navItem.download} className={itemClass}>
                     {label}
                 </a>
             );
@@ -114,7 +106,6 @@ export const FloatingNav = ({
                 href={navItem.link}
                 className={itemClass}
                 onClick={(event) => {
-                    setOpen(false);
                     if (!navItem.link.includes("#") || !document.getElementById(navItem.link.slice(navItem.link.indexOf("#") + 1))) {
                         return;
                     }
@@ -144,28 +135,12 @@ export const FloatingNav = ({
                     duration: 0.2,
                 }}
                 className={cn(
-                    "fixed inset-x-0 top-2 z-[5000] mx-auto w-max max-w-[calc(100vw-1.5rem)] rounded-2xl border border-white/[0.2] bg-black-100/80 px-5 py-3 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] backdrop-blur-md sm:top-10 sm:px-8 sm:py-5",
+                    "fixed inset-x-0 top-2 z-[5000] mx-auto w-max max-w-[calc(100vw-1rem)] rounded-2xl border border-white/[0.2] bg-black-100/80 px-2.5 py-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] backdrop-blur-md sm:top-10 sm:px-8 sm:py-5",
                     className
                 )}
             >
-                <div className="flex items-center justify-end sm:hidden">
-                    <button
-                        type="button"
-                        className="text-sm text-neutral-50"
-                        aria-expanded={open}
-                        aria-controls="site-menu"
-                        onClick={() => setOpen((current) => !current)}
-                    >
-                        {open ? "Close" : "Menu"}
-                    </button>
-                </div>
-                {open ? (
-                    <nav id="site-menu" className="mt-1 flex flex-col sm:hidden">
-                        {links(true)}
-                    </nav>
-                ) : null}
-                <nav className="hidden items-center justify-center gap-4 sm:flex">
-                    {links(false)}
+                <nav className="flex items-center justify-center gap-1.5 sm:gap-4">
+                    {links}
                 </nav>
             </motion.div>
         </AnimatePresence>
