@@ -31,7 +31,7 @@ export function AboutStage() {
 
     return (
         <div ref={ref} className="relative mb-4 h-[62vh] md:h-[52vh]">
-            <div className="sticky top-24 text-center md:top-28">
+            <div data-nav-heading className="sticky top-24 text-center md:top-28">
                 <motion.div style={{opacity: headingOpacity, y: headingY, visibility}}>
                     <h1 className="heading">
                         The screen, and <span className="accent-flow">the system behind it</span>

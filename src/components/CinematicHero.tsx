@@ -106,7 +106,7 @@ export function CinematicHero() {
 
     if (reduce) {
         return (
-            <section className="flex min-h-[100dvh] flex-col items-center justify-center px-5 pt-24 text-center">
+            <section id="home" className="flex min-h-[100dvh] flex-col items-center justify-center px-5 pt-24 text-center">
                 <p className="text-xs uppercase tracking-[0.2em] text-blue-100">Senior full-stack and AI engineer</p>
                 <h1 className="mt-4 max-w-4xl text-balance text-4xl font-semibold text-white sm:text-6xl">
                     I build what you see, and what makes it work
@@ -119,7 +119,7 @@ export function CinematicHero() {
     }
 
     return (
-        <section ref={ref} className="relative h-[340vh] md:h-[420vh]">
+        <section id="home" ref={ref} className="relative h-[340vh] md:h-[420vh]">
             <div className="sticky top-0 h-[100dvh] overflow-hidden">
                 <motion.div
                     style={{background: glow}}

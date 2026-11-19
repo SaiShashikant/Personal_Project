@@ -6,6 +6,7 @@ export const Grid = () => {
     return (
         <section id="about" className="relative z-10 pt-8 pb-12 md:pt-16 md:pb-16">
             <AboutStage/>
+            <div data-nav-spot>
             <BentoGrid>
                 {gridItems.map(({id, title, description, className, img,
                                 imgClassName, titleClassName, spareImg}) => (
@@ -22,6 +23,7 @@ export const Grid = () => {
                     />
                 ))}
             </BentoGrid>
+            </div>
         </section>
     )
 }

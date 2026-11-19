@@ -100,7 +100,7 @@ export function SectionScroll({
 
     return (
         <div ref={ref} className={cn("relative mb-2 h-[52vh] md:h-[46vh]", stageClassName)}>
-            <motion.div style={{opacity, y, scale, visibility}} className={cn("sticky top-24 text-center md:top-28", className)}>
+            <motion.div data-nav-heading style={{opacity, y, scale, visibility}} className={cn("sticky top-24 text-center md:top-28", className)}>
                 {children}
                 <motion.div
                     style={{scaleX: rule}}

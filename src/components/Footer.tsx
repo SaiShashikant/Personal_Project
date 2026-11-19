@@ -22,13 +22,14 @@ export const Footer = () => {
     const line = useTransform(scrollYProgress, [0.35, 1], ["0%", "100%"]);
 
     return (
-        <footer ref={ref} className="relative w-full mb-[100px] md:mb-5 pb-10" id="contact">
+        <footer ref={ref} className="relative w-full pb-10" id="contact">
             <motion.div
                 style={{opacity: reduce ? 0.4 : glow}}
                 className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.28),rgba(192,132,252,0.18),transparent_70%)]"
             />
             <div className="relative flex flex-col items-center">
                 <motion.h1
+                    data-nav-heading
                     style={reduce ? undefined : {opacity: headingOpacity, y: headingY}}
                     className="heading lg:max-w-[45vw]"
                 >

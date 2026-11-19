@@ -1,6 +1,4 @@
 import type {Metadata} from "next";
-import Link from "next/link";
-import {FaArrowLeft} from "react-icons/fa";
 import {HiOutlineDownload} from "react-icons/hi";
 import {MagicButton} from "@/components/ui/MagicButton";
 import {ResumeViewer} from "@/components/ResumeViewer";
@@ -13,30 +11,25 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
     return (
-        <main className="min-h-screen bg-black-100">
-            <header className="sticky top-0 z-50 border-b border-white/[0.1] bg-black-100/90 backdrop-blur">
-                <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3">
-                    <Link href="/" className="flex items-center gap-2 text-sm text-white-200 hover:text-white">
-                        <FaArrowLeft/> Back to portfolio
-                    </Link>
-                    <a href={resumeFile.path} download={resumeFile.downloadName}>
-                        <MagicButton
-                            title="Download PDF"
-                            icon={<HiOutlineDownload/>}
-                            position="left"
-                            className="!mt-0 !h-10 !w-auto"
-                        />
-                    </a>
-                </div>
-            </header>
+        <main className="h-dvh overflow-hidden bg-black-100">
             <iframe
                 title="Resume"
                 src="/resume/Sai-Shashikant-Resume.html"
-                className="block h-[calc(100dvh-4.25rem)] w-full border-0 bg-white md:hidden"
+                className="fixed inset-x-0 bottom-0 top-16 block w-full border-0 bg-white sm:top-32 md:hidden"
             />
-            <section className="mx-auto hidden max-w-4xl px-5 py-8 md:block">
-                <ResumeViewer file={resumeFile.path}/>
+            <section className="fixed inset-x-0 bottom-0 top-16 hidden overflow-y-auto sm:top-32 md:block">
+                <div className="mx-auto max-w-4xl px-5 py-8">
+                    <ResumeViewer file={resumeFile.path}/>
+                </div>
             </section>
+            <a href={resumeFile.path} download={resumeFile.downloadName} className="fixed bottom-4 right-4 z-40">
+                <MagicButton
+                    title="Download PDF"
+                    icon={<HiOutlineDownload/>}
+                    position="left"
+                    className="!mt-0 !h-10 !w-auto"
+                />
+            </a>
         </main>
     );
 }

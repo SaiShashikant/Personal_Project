@@ -10,7 +10,7 @@ export const Testimonials = () => {
                     <span className="accent-flow">people I&apos;ve worked with</span>
                 </h1>
             </SectionScroll>
-            <div className="flex flex-col items-center gap-8 mt-10">
+            <div data-nav-spot className="flex flex-col items-center gap-8 mt-10">
                 {testimonials.map((item, index) => (
                     <Reveal key={item.name} from={index % 2 === 0 ? "left" : "right"} distance={80} className="w-full max-w-4xl">
                     <blockquote

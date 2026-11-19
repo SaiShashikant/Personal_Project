@@ -66,6 +66,7 @@ export function Copilot() {
     setPassages([]);
     setReranker(null);
     if ("content" in body) {
+      setPanel("chat");
       setMessages((current) => [...current, { role: "user", content: body.content }]);
       setPendingBooking(null);
     }
@@ -110,9 +111,9 @@ export function Copilot() {
   }
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-black-100 text-white lg:h-dvh">
+    <main className="relative flex h-dvh flex-col overflow-hidden bg-black-100 text-white">
       <div className="pointer-events-none absolute inset-0 bg-grid-white/[0.03] [mask-image:radial-gradient(ellipse_at_center,transparent_15%,black)]" />
-      <div className="relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col pt-[4.5rem] sm:pt-32">
+      <div className="relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col pt-16 sm:pt-32">
       <header className="flex shrink-0 items-center justify-between gap-3 px-3 pb-2 sm:px-4 sm:pb-3 md:px-6">
         <div className="min-w-0">
           <p className="truncate text-[11px] uppercase tracking-[0.18em] text-blue-100">Ask me</p>

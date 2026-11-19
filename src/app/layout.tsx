@@ -2,7 +2,9 @@ import type {Metadata} from "next";
 import {Inter} from "next/font/google";
 import {Analytics} from "@vercel/analytics/next";
 import "./globals.css";
+import {navItems} from "@/app/lib/AppConstants";
 import {ThemeProvider} from "@/app/provider";
+import {FloatingNav} from "@/components/ui/FloatingNav";
 import {ScrollAurora, ScrollProgress} from "@/components/ui/Motion";
 import React from "react";
 
@@ -26,6 +28,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
+            <FloatingNav navItems={navItems}/>
             {children}
         </ThemeProvider>
         <Analytics/>
