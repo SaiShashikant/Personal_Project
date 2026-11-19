@@ -23,6 +23,11 @@ export const FloatingNav = ({
     const previousScroll = useRef(0);
 
     const [visible, setVisible] = useState(true);
+    const [open, setOpen] = useState(false);
+
+    useEffect(() => {
+        setOpen(false);
+    }, [pathname]);
 
     useEffect(() => {
         if (alwaysVisible) {
@@ -43,6 +48,32 @@ export const FloatingNav = ({
         return () => window.removeEventListener("scroll", onScroll);
     }, [alwaysVisible]);
 
+    const shown = alwaysVisible || visible || open;
+
+    const links = (stacked: boolean) => navItems.map((navItem, idx: number) => {
+        const active = !navItem.link.includes("#") && pathname === navItem.link;
+        const itemClass = cn(
+            "relative flex items-center text-neutral-50",
+            stacked
+                ? "border-b border-white/10 px-1 py-3.5 text-base last:border-b-0"
+                : "shrink-0 justify-center text-sm",
+            active && "text-purple"
+        );
+        const label = <span className="whitespace-nowrap">{navItem.name}</span>;
+        if (navItem.download) {
+            return (
+                <a key={`link=${idx}`} href={navItem.link} download={navItem.download} className={itemClass} onClick={() => setOpen(false)}>
+                    {label}
+                </a>
+            );
+        }
+        return (
+            <Link key={`link=${idx}`} href={navItem.link} className={itemClass} onClick={() => setOpen(false)}>
+                {label}
+            </Link>
+        );
+    });
+
     return (
         <AnimatePresence mode="wait">
             <motion.div
@@ -51,42 +82,36 @@ export const FloatingNav = ({
                     y: 0,
                 }}
                 animate={{
-                    y: alwaysVisible || visible ? 0 : -100,
-                    opacity: alwaysVisible || visible ? 1 : 0,
+                    y: shown ? 0 : -100,
+                    opacity: shown ? 1 : 0,
                 }}
                 transition={{
                     duration: 0.2,
                 }}
                 className={cn(
-                    "grid w-[calc(100vw-1rem)] grid-cols-3 justify-items-center gap-x-1 gap-y-0.5 rounded-2xl border border-white/[0.2] bg-black-100 px-2 py-1.5 fixed top-2 inset-x-0 mx-auto shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-[5000] sm:flex sm:w-auto sm:max-w-fit sm:items-center sm:justify-center sm:gap-4 sm:top-10 sm:px-8 sm:py-5 dark:border-white/[0.2]",
+                    "fixed inset-x-0 top-0 z-[5000] border-b border-white/15 bg-black-100/80 backdrop-blur-md",
                     className
                 )}
             >
-                {navItems.map((navItem, idx: number) => {
-                    const active = !navItem.link.includes("#") && pathname === navItem.link;
-                    const className = cn(
-                        "relative flex shrink-0 items-center justify-center space-x-1 rounded-full px-1 py-1 text-center text-neutral-600 hover:text-neutral-500 dark:hover:text-neutral-300 sm:px-0 sm:py-0",
-                        active ? "bg-white/10 text-purple dark:text-purple sm:bg-transparent" : "dark:text-neutral-50"
-                    );
-                    const label = (
-                        <>
-                            <span className="block sm:hidden">{navItem.icon}</span>
-                            <span className="whitespace-nowrap text-[11px] leading-none sm:text-sm !cursor-pointer">{navItem.name}</span>
-                        </>
-                    );
-                    if (navItem.download) {
-                        return (
-                            <a key={`link=${idx}`} href={navItem.link} download={navItem.download} className={className}>
-                                {label}
-                            </a>
-                        );
-                    }
-                    return (
-                        <Link key={`link=${idx}`} href={navItem.link} className={className}>
-                            {label}
-                        </Link>
-                    );
-                })}
+                <div className="flex items-center justify-end px-5 py-3 sm:hidden">
+                    <button
+                        type="button"
+                        className="text-sm text-neutral-50"
+                        aria-expanded={open}
+                        aria-controls="site-menu"
+                        onClick={() => setOpen((current) => !current)}
+                    >
+                        {open ? "Close" : "Menu"}
+                    </button>
+                </div>
+                {open ? (
+                    <nav id="site-menu" className="flex flex-col px-5 pb-2 sm:hidden">
+                        {links(true)}
+                    </nav>
+                ) : null}
+                <nav className="hidden w-full items-center justify-center gap-4 px-8 py-4 sm:flex">
+                    {links(false)}
+                </nav>
             </motion.div>
         </AnimatePresence>
     );

@@ -18,7 +18,7 @@ const orchestratorUrl = process.env.NEXT_PUBLIC_ORCHESTRATOR_URL ?? "http://loca
 
 const PROMPTS = [
   "Show the Kovaad architecture",
-  "Show the control room architecture",
+  "How does Ask me answer?",
   "Show the SEG-PACE architecture",
   "What are the skills",
   "What is the experience",
@@ -115,8 +115,8 @@ export function Copilot() {
       <div className="relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col pt-[4.5rem] sm:pt-32">
       <header className="flex shrink-0 items-center justify-between gap-3 px-3 pb-2 sm:px-4 sm:pb-3 md:px-6">
         <div className="min-w-0">
-          <p className="truncate text-[11px] uppercase tracking-[0.18em] text-blue-100">Control Room</p>
-          <p className="hidden truncate text-sm text-white-200 sm:block">Kovaad, SEG-PACE, and this control room</p>
+          <p className="truncate text-[11px] uppercase tracking-[0.18em] text-blue-100">Ask me</p>
+          <p className="hidden truncate text-sm text-white-200 sm:block">Ask about Kovaad, SEG-PACE, and this work</p>
         </div>
         <CursorDrawer />
       </header>
@@ -148,7 +148,7 @@ export function Copilot() {
                     ? "Show the Kovaad architecture"
                     : nodeId === "seg-pace"
                       ? "Show the SEG-PACE architecture"
-                      : "Show the control room architecture";
+                      : "How does Ask me answer?";
                 void send({ content: prompt });
               }
             }}

@@ -14,7 +14,7 @@ export const Approach = () => {
                 </h1>
             </SectionScroll>
             <div className="my-20 flex flex-col lg:flex-row items-center justify-center gap-4 mx-auto px-8">
-                <Reveal distance={120} className="w-full max-w-sm">
+                <Reveal from="left" distance={110} className="w-full max-w-sm">
                 <Card
                     title="Design the system"
                     icon={<AceternityIcon order={"Phase 1"}/>}
@@ -26,7 +26,7 @@ export const Approach = () => {
                     />
                 </Card>
                 </Reveal>
-                <Reveal distance={140} className="w-full max-w-sm">
+                <Reveal from="up" distance={130} className="w-full max-w-sm">
                 <Card
                     title="Build both sides"
                     icon={<AceternityIcon order={"Phase 2"}/>}
@@ -42,7 +42,7 @@ export const Approach = () => {
                     />
                 </Card>
                 </Reveal>
-                <Reveal distance={160} className="w-full max-w-sm">
+                <Reveal from="right" distance={110} className="w-full max-w-sm">
                 <Card
                     title="Add AI where it helps"
                     icon={<AceternityIcon order={"Phase 3"}/>}

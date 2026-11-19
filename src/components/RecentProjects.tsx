@@ -14,7 +14,7 @@ export const RecentProjects = () => {
             </SectionScroll>
             <div className="flex flex-wrap items-center justify-center p-4 gap-x-24 gap-y-8 mt-10">
                 {projects.map(({id, title, des, img, iconLists, link, cta, fit}, index) => (
-                    <Reveal key={id} delay={index * 0.12}
+                    <Reveal key={id} from={index % 2 === 0 ? "left" : "right"} distance={90}
                          className="h-auto min-h-[28rem] sm:min-h-[36rem] lg:min-h-[32.5rem] flex items-center justify-center w-full max-w-[570px]">
                         <PinContainer title={link ? (cta ?? "Check Live Site") : undefined} href={link}>
                             <div

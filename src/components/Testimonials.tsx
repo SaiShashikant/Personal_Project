@@ -12,7 +12,7 @@ export const Testimonials = () => {
             </SectionScroll>
             <div className="flex flex-col items-center gap-8 mt-10">
                 {testimonials.map((item, index) => (
-                    <Reveal key={item.name} delay={index * 0.08} className="w-full max-w-4xl">
+                    <Reveal key={item.name} from={index % 2 === 0 ? "left" : "right"} distance={80} className="w-full max-w-4xl">
                     <blockquote
                         className="w-full max-w-4xl relative rounded-2xl border border-slate-800 p-5 sm:p-6 md:p-10"
                         style={{background: "rgb(4,7,29)"}}

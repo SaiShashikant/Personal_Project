@@ -9,7 +9,7 @@ export const navItems = [
     {name: "Testimonials", link: "/#testimonials"},
     {name: "Contact", link: "/#contact"},
     {name: "Resume", link: "/resume"},
-    {name: "Control Room", link: "/systems-lab"},
+    {name: "Ask me", link: "/systems-lab"},
 ];
 
 export const gridItems = [
@@ -79,7 +79,7 @@ export const gridItems = [
 export const projects = [
     {
         id: 3,
-        title: "Control Room",
+        title: "Ask me",
         des: "LangGraph chat over this resume, a stateless MCP server for tools, hybrid search, and Google Cloud Run.",
         img: "/systems-lab.svg",
         iconLists: ["/next.svg", "/ts.svg", "/dock.svg", "/cloud.svg", "/re.svg"],
@@ -132,7 +132,7 @@ export const workExperience = [
     },
     {
         id: 3,
-        title: "Control Room",
+        title: "Ask me",
         desc: "LangGraph chat, a stateless MCP server, hybrid search, Postgres for the thread, and Google Cloud Run.",
         className: "md:col-span-2",
         thumbnail: "/exp3.svg",

@@ -6,7 +6,7 @@ import {socialMedia} from "@/app/lib/AppConstants";
 import {motion, useReducedMotion, useScroll, useTransform} from "framer-motion";
 import {useRef} from "react";
 import {FaLocationArrow} from "react-icons/fa";
-import {HiOutlineDocumentText} from "react-icons/hi";
+import {HiOutlineChip, HiOutlineDocumentText} from "react-icons/hi";
 
 export const Footer = () => {
     const reduce = useReducedMotion();
@@ -54,14 +54,24 @@ export const Footer = () => {
                 className="flex mt-16 md:flex-row flex-col justify-between items-center gap-5"
             >
                 <p className="md:text-base text-sm md:font-normal font-light"> Copyright © 2026</p>
-                <Link href="/resume">
-                    <MagicButton
-                        title="Resume"
-                        icon={<HiOutlineDocumentText/>}
-                        position="left"
-                        className="!mt-0 !h-10 !w-auto"
-                    />
-                </Link>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                    <Link href="/resume">
+                        <MagicButton
+                            title="Resume"
+                            icon={<HiOutlineDocumentText/>}
+                            position="left"
+                            className="!mt-0 !h-10 !w-auto"
+                        />
+                    </Link>
+                    <Link href="/systems-lab">
+                        <MagicButton
+                            title="Ask me"
+                            icon={<HiOutlineChip/>}
+                            position="left"
+                            className="!mt-0 !h-10 !w-auto"
+                        />
+                    </Link>
+                </div>
                 <div className="flex items-center md:gap-3 md:mt-0 mt-5 gap-6">
                     {socialMedia.map((profile, index) => (
                         <motion.a

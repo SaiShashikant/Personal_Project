@@ -137,7 +137,7 @@ export function SceneViewport({ target, onSelectNode, onAskCopilot }: SceneViewp
                 }}
               />
               <p className="text-xs font-semibold tracking-wider uppercase text-stone-200">
-                {activeSystem ? activeSystem.label : "Control Room"}
+                {activeSystem ? activeSystem.label : "Ask me"}
               </p>
               {activeSystem && (
                 <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-stone-400">
@@ -168,7 +168,7 @@ export function SceneViewport({ target, onSelectNode, onAskCopilot }: SceneViewp
                     : "text-white-200 hover:text-white hover:bg-white/10"
                 }`}
               >
-                {node.id === "architecture" ? "Control Room" : node.label.split(" ")[0]}
+                {node.id === "architecture" ? "Ask me" : node.label.split(" ")[0]}
               </button>
             ))}
             {target && (

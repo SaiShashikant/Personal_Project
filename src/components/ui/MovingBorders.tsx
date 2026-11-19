@@ -25,7 +25,7 @@ export function Button({
     [key: string]: any;
 }) {
     const reduce = useReducedMotion();
-    const cardRef = useRef<HTMLElement>(null);
+    const cardRef = useRef<HTMLButtonElement>(null);
     const {scrollYProgress} = useScroll({target: cardRef, offset: ["start 95%", "start 50%"]});
     const enterY = useTransform(scrollYProgress, [0, 1], [56, 0]);
     const enterOpacity = useTransform(scrollYProgress, [0, 1], [0.25, 1]);

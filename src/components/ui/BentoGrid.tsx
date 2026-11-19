@@ -92,6 +92,8 @@ export const BentoGridItem = ({
     const enterY = useTransform(scrollYProgress, [0, 1], [64, 0]);
     const enterOpacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
     const enterScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+    const glow = useTransform(scrollYProgress, [0, 1], [0, 0.55]);
+    const shadow = useTransform(glow, (value) => `0 0 0 1px rgba(103,232,249,${value}), 0 24px 60px -28px rgba(192,132,252,${value})`);
 
     const handleCopy = () => {
         navigator.clipboard.writeText('saishashikant4@gmail.com')
@@ -115,6 +117,7 @@ export const BentoGridItem = ({
                 y: reduce ? 0 : enterY,
                 opacity: reduce ? 1 : enterOpacity,
                 scale: reduce ? 1 : enterScale,
+                boxShadow: reduce ? undefined : shadow,
             }}
             whileHover={reduce ? undefined : {y: -8, borderColor: "rgba(103,232,249,0.45)"}}
         >

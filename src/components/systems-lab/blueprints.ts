@@ -116,7 +116,7 @@ export const BLUEPRINTS: BlueprintNode[] = [
   },
   {
     id: "architecture",
-    label: "Control Room",
+    label: "Ask me",
     subtitle: "Distributed AI Orchestrator",
     position: [0, 0, 0],
     color: "#a855f7",
