@@ -17,6 +17,8 @@ const nextConfig = {
     output: "export",
     env: {
         NEXT_PUBLIC_RESUME_VERSION: resumeVersion,
+        NEXT_PUBLIC_ORCHESTRATOR_URL:
+            process.env.NEXT_PUBLIC_ORCHESTRATOR_URL ?? "https://orchestrator-vbcesiihva-el.a.run.app",
     },
     turbopack: {
         root,

@@ -14,7 +14,7 @@ interface TranscriptMessage {
   content: string;
 }
 
-const orchestratorUrl = process.env.NEXT_PUBLIC_ORCHESTRATOR_URL ?? "http://localhost:4000";
+const orchestratorUrl = process.env.NEXT_PUBLIC_ORCHESTRATOR_URL ?? "https://orchestrator-vbcesiihva-el.a.run.app";
 
 const PROMPTS = [
   "Show the Kovaad architecture",
