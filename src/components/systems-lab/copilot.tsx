@@ -2,7 +2,7 @@
 
 import type { AgentNodeBadge, CopilotStateStreamEvent, RetrievalPassage, TurnTrace } from "./types";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CursorDrawer } from "./cursor-drawer";
 
 const SceneViewport = dynamic(() => import("./scene-viewport").then((mod) => mod.SceneViewport), {
@@ -56,6 +56,15 @@ export function Copilot() {
   const [passages, setPassages] = useState<RetrievalPassage[]>([]);
   const [reranker, setReranker] = useState<string | null>(null);
   const [panel, setPanel] = useState<"scene" | "chat">("scene");
+  const transcriptRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const transcript = transcriptRef.current;
+    if (!transcript) {
+      return;
+    }
+    transcript.scrollTop = transcript.scrollHeight;
+  }, [messages, pendingBooking, error, trace, passages]);
 
   async function send(body: { content: string } | { resume: boolean }) {
     const threadId = currentThreadId();
@@ -137,8 +146,8 @@ export function Copilot() {
           </button>
         ))}
       </div>
-      <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(32rem,1fr)]">
-        <section className={`${panel === "scene" ? "flex min-h-0 flex-1 overflow-y-auto" : "hidden"} w-full min-w-0 flex-col gap-3 border-b border-white/[0.1] p-3 lg:flex lg:flex-none lg:overflow-visible lg:border-r lg:border-b-0 lg:p-5 lg:pb-12`}>
+      <div className="grid min-h-0 w-full min-w-0 flex-1 grid-rows-[minmax(0,1fr)] overflow-hidden lg:grid-cols-[minmax(0,1fr)_minmax(32rem,1fr)]">
+        <section className={`${panel === "scene" ? "flex min-h-0 flex-1 overflow-y-auto" : "hidden"} w-full min-w-0 flex-col gap-3 border-b border-white/[0.1] p-3 lg:flex lg:h-full lg:min-h-0 lg:overflow-hidden lg:border-r lg:border-b-0 lg:p-5`}>
           <SceneViewport
             target={sceneTarget}
             onSelectNode={(nodeId) => {
@@ -161,8 +170,8 @@ export function Copilot() {
           />
         </section>
 
-        <section className={`${panel === "chat" ? "flex min-h-0 flex-1" : "hidden"} w-full min-w-0 flex-col lg:flex lg:min-h-0`}>
-          <header className="border-b border-white/[0.1] px-4 py-3">
+        <section className={`${panel === "chat" ? "flex min-h-0 flex-1" : "hidden"} h-full w-full min-w-0 flex-col overflow-hidden lg:flex`}>
+          <header className="shrink-0 border-b border-white/[0.1] px-4 py-3">
             <p className="text-sm font-medium text-white">Ask me</p>
             <div className="mt-2 flex min-h-7 flex-wrap gap-1.5" aria-live="polite">
               {badges.length === 0 ? (
@@ -192,7 +201,7 @@ export function Copilot() {
             </div>
           </header>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-4 sm:px-4">
+          <div ref={transcriptRef} className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-4 sm:px-4">
             {messages.length === 0 ? (
               <div className="flex flex-col gap-3">
                 <p className="text-sm text-white-200">Show an architecture, ask about the work, or book an intro call.</p>
@@ -254,7 +263,7 @@ export function Copilot() {
           </div>
 
           <form
-            className="flex gap-2 border-t border-white/[0.1] bg-black-100 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+            className="flex shrink-0 gap-2 border-t border-white/[0.1] bg-black-100 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
             onSubmit={(event) => {
               event.preventDefault();
               const content = draft.trim();

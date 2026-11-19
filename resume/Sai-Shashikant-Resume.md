@@ -27,23 +27,19 @@ Full Stack + AI Engineer shipping AI product systems (Next.js, NestJS, realtime,
 
 ## Projects
 
-### SEG-PACE — Enterprise Procurement & Finance  
-*Jan 2026 – Aug 2026*
+### [Portfolio — Personal Site](https://saishashikant-2101e.web.app)
 
-React, TypeScript, Vite, MUI, TanStack Query, Jotai, CASL
+Next.js, React, TypeScript, Tailwind CSS, Firebase Hosting
 
-- Delivered 3 enterprise frontend domains (procurement, sales pricing, finance) replacing Excel-heavy manufacturing workflows.
-- Built procurement cost-breakdown flows (raw material purchase programs, procurement price premise workflows, approvals, versioning, foreign exchange and raw material rates, autosave) plus sales pricing and finance reporting with Excel import/export.
-- Implemented dense enterprise UI with CASL ACL and Jotai + TanStack Query for multi-tab state and server caching.
+- Built this site as a static Next.js export: a scroll-driven opening, sections for the work and experience, and a resume page locked to the screen.
+- One floating header reaches Home, About, Projects, Testimonials, Contact, the resume, and Ask me on phone and desktop. Hosted on Firebase.
 
-### Ko-Vaad — AI Communication Platform for Neurodiverse Learners  
-*Feb 2024 – Present*
+### Ask me — Portfolio Assistant
 
-NestJS, LangChain, Socket.IO, Redis, GCP Cloud Run, Kong
+Next.js, LangGraph, MCP, Pinecone, PostgreSQL, Cloud Run
 
-- Orchestrated multi-model AI (Gemini, OpenAI, Anthropic) with Pinecone RAG over multi-client session histories.
-- Built realtime chat with Redis cache invalidation so multi-client sessions recover and stay monitorable for admins/guardians.
-- Integrated Google STT / Whisper speech input and deployed multi-tenant services on GCP Cloud Run via Kong.
+- Built a chat over this resume and the systems behind it: a Next.js interface, a LangGraph orchestrator, and a stateless MCP server for tools.
+- Search mixes meaning and keywords in Pinecone, the thread is stored in Postgres, and the services run on Google Cloud Run. The site is hosted on Firebase.
 
 ---
 

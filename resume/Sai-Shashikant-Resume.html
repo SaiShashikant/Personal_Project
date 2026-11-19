@@ -78,17 +78,6 @@
       gap: 0.3in;
     }
 
-    .photo {
-      flex-shrink: 0;
-      width: 0.9in;
-      aspect-ratio: 774 / 1024;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-    }
-
-    body.no-photo .photo { display: none; }
-
     .achievements li { margin-bottom: 0.03in; }
 
     .project-entry + .project-entry {
@@ -99,6 +88,12 @@
       margin: 0;
       font-size: 10pt;
       font-weight: 700;
+    }
+
+    .project-entry h3 a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .tech {
@@ -245,13 +240,6 @@
       .job-header h3,
       .project-entry h3 { font-size: 1.05rem; }
 
-      .header {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-      }
-
-      .photo { width: 4.25rem; }
-
       .edu-row,
       .job-header {
         flex-direction: column;
@@ -323,7 +311,6 @@
           <a href="https://github.com/SaiShashikant" target="_blank" rel="noreferrer">github.com/SaiShashikant</a>
         </p>
       </div>
-      <img class="photo" src="photo.jpg" alt="D S N Shashikant" />
     </header>
 
     <section>
@@ -384,47 +371,20 @@
       <h2>Selected Projects</h2>
 
       <div class="project-entry">
-        <h3>Conversation Orchestration Engine &mdash; Kovaad</h3>
-        <p class="tech">NestJS, LangChain, Redis, Firestore</p>
+        <h3><a href="https://saishashikant-2101e.web.app" target="_blank" rel="noreferrer">Portfolio &mdash; Personal Site</a></h3>
+        <p class="tech">Next.js, React, TypeScript, Tailwind CSS, Firebase Hosting</p>
         <ul>
-          <li>Built the topic-of-conversation engine that steers LLM sessions toward structured social-skill practice, picking topics from upcoming events, profile hobbies, and past high-engagement conversations when a child goes quiet.</li>
-          <li>Designed gap-aware session resume: silent continue under 15 minutes, a one-line recap and prompt at 15&ndash;30 minutes, and a fresh greeting after 30, plus &ldquo;be right back&rdquo; pauses and an in-chat End Session flow with topic selection.</li>
+          <li>Built this site as a static Next.js export: a scroll-driven opening, sections for the work and experience, and a resume page locked to the screen.</li>
+          <li>One floating header reaches Home, About, Projects, Testimonials, Contact, the resume, and Ask me on phone and desktop. Hosted on Firebase.</li>
         </ul>
       </div>
 
       <div class="project-entry">
-        <h3>AI Progress Reports &mdash; Kovaad</h3>
-        <p class="tech">LangChain, pdfkit, NestJS Schedule, Redis</p>
+        <h3>Ask me &mdash; Portfolio Assistant</h3>
+        <p class="tech">Next.js, LangGraph, MCP, Pinecone, PostgreSQL, Cloud Run</p>
         <ul>
-          <li>Automated LLM analysis of chat transcripts into PDF progress reports for guardians, triggered after a trial session, on a recurring schedule (daily cron once 15+ days and 12+ hours of chat accrue), or on demand.</li>
-          <li>Cached analyses in Redis for 7 days and notified guardians in real time when a new report is ready.</li>
-        </ul>
-      </div>
-
-      <div class="project-entry">
-        <h3>Payments &amp; Subscriptions Microservice &mdash; Kovaad</h3>
-        <p class="tech">NestJS, Razorpay, GCP Pub/Sub, React-PDF</p>
-        <ul>
-          <li>Built the payments service from its first commit: retail subscriptions for guardians and B2B bulk seat purchases for therapy centers, billed in INR and USD, with purchasable add-on packs.</li>
-          <li>Implemented the in-app paywall, invoice generation, and B2B guardian onboarding emails, with Pub/Sub messaging between services.</li>
-        </ul>
-      </div>
-
-      <div class="project-entry">
-        <h3>Trainee Safety &amp; Access Control &mdash; Kovaad</h3>
-        <p class="tech">NestJS, Socket.IO, Firebase Auth</p>
-        <ul>
-          <li>Red flags raised in live chats trigger caregiver email alerts; caregivers can suspend a trainee instantly, forcing logout over WebSocket and revoking Firebase tokens.</li>
-          <li>Recorded every suspension and restore in an append-only audit log, and locked shared access links to their intended recipient.</li>
-        </ul>
-      </div>
-
-      <div class="project-entry">
-        <h3>Real-time Voice Chat &mdash; Kovaad</h3>
-        <p class="tech">Next.js, Socket.IO, Google Cloud Speech-to-Text / Text-to-Speech, Whisper</p>
-        <ul>
-          <li>Built the WebSocket voice loop between the web app and chat backend: streaming speech-to-text, including mixed-language speech, and gender-matched text-to-speech voices.</li>
-          <li>Added idle-timeout handling and session recovery so live sessions survive brief disconnects.</li>
+          <li>Built a chat over this resume and the systems behind it: a Next.js interface, a LangGraph orchestrator, and a stateless MCP server for tools.</li>
+          <li>Search mixes meaning and keywords in Pinecone, the thread is stored in Postgres, and the services run on Google Cloud Run. The site is hosted on Firebase.</li>
         </ul>
       </div>
     </section>
@@ -446,7 +406,7 @@
         </tr>
         <tr>
           <th>AI &amp; Cloud</th>
-          <td>LangChain, Pinecone Vector DB, Gemini / OpenAI / Anthropic APIs, Google STT, Whisper, GCP (Cloud Run, Pub/Sub, Firestore), Docker, GitHub Actions, Firebase, Razorpay</td>
+          <td>LangChain, LangGraph, Pinecone Vector DB, Gemini / OpenAI / Anthropic APIs, Google STT, Whisper, GCP (Cloud Run, Pub/Sub, Firestore), Docker, GitHub Actions, Firebase, Razorpay</td>
         </tr>
       </table>
     </section>
@@ -459,8 +419,5 @@
       </div>
     </section>
   </main>
-  <script>
-    if (new URLSearchParams(location.search).has("nophoto")) document.body.classList.add("no-photo");
-  </script>
 </body>
 </html>

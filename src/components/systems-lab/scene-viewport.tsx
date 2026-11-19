@@ -83,9 +83,9 @@ export function SceneViewport({ target, onSelectNode, onAskCopilot }: SceneViewp
   }, [activeSystem, selectedSkill]);
 
   return (
-    <div className="flex w-full min-w-0 flex-1 flex-col gap-3" data-scene-target={target ?? "idle"}>
+    <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-3" data-scene-target={target ?? "idle"}>
       {/* 3D Interactive Skill & Architecture Mind-Map Viewport */}
-      <div className="relative h-[min(38vh,16rem)] min-h-[12.5rem] w-full overflow-hidden rounded-2xl border border-white/[0.2] bg-black-100 shadow-2xl shadow-black/80 sm:h-[22rem] lg:h-auto lg:min-h-[380px] lg:flex-1">
+      <div className="relative h-[min(38vh,16rem)] min-h-[12.5rem] w-full overflow-hidden rounded-2xl border border-white/[0.2] bg-black-100 shadow-2xl shadow-black/80 sm:h-[22rem] lg:h-auto lg:min-h-0 lg:flex-1">
         <SceneBoundary target={target} fallback={<SceneFallback target={target} onSelect={onSelectNode} />}>
           <Canvas camera={{ position: [0, 3.2, 8.2], fov: 42 }} gl={{ antialias: true, alpha: false }}>
             <color attach="background" args={["#000319"]} />

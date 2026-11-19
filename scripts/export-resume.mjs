@@ -7,13 +7,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const resumeDir = path.join(root, "public/resume");
 mkdirSync(resumeDir, {recursive: true});
 copyFileSync(path.join(root, "resume/Sai-Shashikant-Resume.html"), path.join(resumeDir, "Sai-Shashikant-Resume.html"));
-copyFileSync(path.join(root, "resume/photo.jpg"), path.join(resumeDir, "photo.jpg"));
 const source = pathToFileURL(path.join(root, "resume/Sai-Shashikant-Resume.html")).href;
 const chrome = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 const outputs = [
     {url: source, file: "public/Sai-Shashikant-Resume.pdf"},
-    {url: `${source}?nophoto`, file: "public/Sai-Shashikant-Resume-ATS.pdf"},
+    {url: source, file: "public/Sai-Shashikant-Resume-ATS.pdf"},
 ];
 
 if (!existsSync(chrome)) {
