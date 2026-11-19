@@ -89,7 +89,7 @@ export const FloatingNav = ({
     const links = navItems.map((navItem, idx: number) => {
         const active = !navItem.link.includes("#") && pathname === navItem.link;
         const itemClass = cn(
-            "relative flex shrink-0 items-center justify-center text-[10px] leading-none text-neutral-50 sm:text-sm",
+            "relative flex h-8 shrink-0 items-center justify-center px-0.5 text-[10px] leading-none text-neutral-50 sm:h-auto sm:px-0 sm:text-sm",
             active && "text-purple"
         );
         const label = <span className="whitespace-nowrap">{navItem.name}</span>;
@@ -135,7 +135,7 @@ export const FloatingNav = ({
                     duration: 0.2,
                 }}
                 className={cn(
-                    "fixed inset-x-0 top-2 z-[5000] mx-auto w-max max-w-[calc(100vw-1rem)] rounded-2xl border border-white/[0.2] bg-black-100/80 px-2.5 py-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] backdrop-blur-md sm:top-10 sm:px-8 sm:py-5",
+                    "fixed inset-x-0 top-2 z-[5000] mx-auto w-max max-w-[calc(100vw-1rem)] rounded-2xl border border-white/[0.2] bg-black-100/80 px-2.5 py-1.5 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] backdrop-blur-md sm:top-10 sm:px-8 sm:py-5",
                     className
                 )}
             >

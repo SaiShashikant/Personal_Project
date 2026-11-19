@@ -71,6 +71,11 @@
 
     .contact .sep { margin: 0 0.35rem; }
 
+    .who,
+    .links { display: inline; }
+
+    .short { display: none; }
+
     .header {
       display: flex;
       justify-content: space-between;
@@ -203,8 +208,8 @@
 
     @media (max-width: 700px) {
       body {
-        font-size: 15px;
-        line-height: 1.45;
+        font-size: 12.5px;
+        line-height: 1.35;
         background: #fff;
       }
 
@@ -212,40 +217,82 @@
         width: auto;
         min-height: 0;
         margin: 0;
-        padding: 1rem 1rem 2rem;
+        padding: 0.7rem 0.75rem 4.25rem;
         border: none;
       }
 
       .print-hint { display: none; }
 
-      h1 { font-size: 1.55rem; }
-      .title { font-size: 1rem; }
+      h1 { font-size: 1.2rem; line-height: 1.15; }
+      .title { font-size: 0.82rem; margin: 0.15rem 0 0; letter-spacing: 0.01em; }
+      .header {
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid #d7e0ea;
+      }
       .contact {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.15rem;
-        font-size: 0.92rem;
-        line-height: 1.4;
+        gap: 0.28rem;
+        margin-top: 0.4rem;
+        font-size: 0.75rem;
+        line-height: 1.3;
       }
-      .contact .sep { display: none; }
-      h2 { font-size: 0.8rem; margin-top: 1.15rem; }
+      .who {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.08rem;
+      }
+      .prefix,
+      .contact .sep,
+      .full { display: none; }
+      .short { display: inline; }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0;
+        margin-top: 0.05rem;
+      }
+      .links a {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .links a:not(:first-of-type)::before {
+        content: "·";
+        margin: 0 0.45rem;
+        color: #8ea0b3;
+        font-weight: 400;
+      }
+      h2 {
+        font-size: 0.68rem;
+        margin: 0.75rem 0 0.2rem;
+        padding-bottom: 0.1rem;
+      }
       .summary,
       .company,
       .dates,
       .tech,
       .skills,
       .edu-row,
-      li { font-size: 0.95rem; }
+      li { font-size: 0.78rem; }
       .job-header h3,
-      .project-entry h3 { font-size: 1.05rem; }
+      .project-entry h3 { font-size: 0.86rem; }
 
       .edu-row,
-      .job-header {
+      .job-header,
+      .header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.15rem;
+        gap: 0.05rem;
       }
+
+      ul { padding-left: 0.9rem; }
+      li { margin-bottom: 0.12rem; }
+      .job-entry + .job-entry { margin-top: 0.55rem; }
+      .project-entry + .project-entry { margin-top: 0.45rem; }
+      .company { margin-bottom: 0.1rem; }
 
       .skills,
       .skills tbody,
@@ -257,8 +304,8 @@
         white-space: normal;
       }
 
-      .skills th { padding: 0.55rem 0 0; }
-      .skills td { padding: 0 0 0.15rem; }
+      .skills th { padding: 0.35rem 0 0; }
+      .skills td { padding: 0 0 0.08rem; }
     }
 
     @media print {
@@ -300,15 +347,19 @@
         <h1>D S N Shashikant</h1>
         <p class="title">Full Stack + AI Engineer</p>
         <p class="contact">
-          <span>Email: <a href="mailto:saishashikant4@gmail.com">saishashikant4@gmail.com</a></span>
+          <span class="who">
+            <span><span class="prefix">Email: </span><a href="mailto:saishashikant4@gmail.com">saishashikant4@gmail.com</a></span>
+            <span class="sep">•</span>
+            <span><span class="prefix">Phone: </span><a href="tel:+918109710677">+91 81097 10677</a></span>
+          </span>
           <span class="sep">•</span>
-          <span>Phone: <a href="tel:+918109710677">+91 81097 10677</a></span>
-          <span class="sep">•</span>
-          <a href="https://saishashikant-2101e.web.app" target="_blank" rel="noreferrer">saishashikant-2101e.web.app</a>
-          <span class="sep">•</span>
-          <a href="https://www.linkedin.com/in/shashikant987" target="_blank" rel="noreferrer">linkedin.com/in/shashikant987</a>
-          <span class="sep">•</span>
-          <a href="https://github.com/SaiShashikant" target="_blank" rel="noreferrer">github.com/SaiShashikant</a>
+          <span class="links">
+            <a href="https://saishashikant-2101e.web.app" target="_blank" rel="noreferrer"><span class="full">saishashikant-2101e.web.app</span><span class="short">Portfolio</span></a>
+            <span class="sep">•</span>
+            <a href="https://www.linkedin.com/in/shashikant987" target="_blank" rel="noreferrer"><span class="full">linkedin.com/in/shashikant987</span><span class="short">LinkedIn</span></a>
+            <span class="sep">•</span>
+            <a href="https://github.com/SaiShashikant" target="_blank" rel="noreferrer"><span class="full">github.com/SaiShashikant</span><span class="short">GitHub</span></a>
+          </span>
         </p>
       </div>
     </header>

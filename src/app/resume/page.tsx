@@ -15,7 +15,7 @@ export default function ResumePage() {
             <iframe
                 title="Resume"
                 src="/resume/Sai-Shashikant-Resume.html"
-                className="fixed inset-x-0 bottom-0 top-16 block w-full border-0 bg-white sm:top-32 md:hidden"
+                className="fixed inset-x-0 top-16 z-10 block h-[calc(100dvh-4rem)] w-full border-0 bg-white sm:top-32 sm:h-[calc(100dvh-8rem)] md:hidden"
             />
             <section className="fixed inset-x-0 bottom-0 top-16 hidden overflow-y-auto sm:top-32 md:block">
                 <div className="mx-auto max-w-4xl px-5 py-8">
@@ -27,7 +27,8 @@ export default function ResumePage() {
                     title="Download PDF"
                     icon={<HiOutlineDownload/>}
                     position="left"
-                    className="!mt-0 !h-10 !w-auto"
+                    otherClasses="max-md:!px-3.5 max-md:!text-xs"
+                    className="!mt-0 !h-8 !w-auto md:!h-10"
                 />
             </a>
         </main>

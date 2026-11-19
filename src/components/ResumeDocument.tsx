@@ -12,11 +12,14 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 ).toString();
 
 const MAX_PAGE_WIDTH = 816;
+const SECTION_GAP_PT = 20;
+
+type PageSeam = { width: number; height: number; top: number; bottom: number };
 
 export const ResumeDocument = ({file}: { file: string }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [width, setWidth] = useState<number>();
-    const [numPages, setNumPages] = useState(0);
+    const [seams, setSeams] = useState<PageSeam[]>([]);
 
     useEffect(() => {
         const el = containerRef.current;
@@ -29,24 +32,46 @@ export const ResumeDocument = ({file}: { file: string }) => {
     }, []);
 
     return (
-        <div ref={containerRef} className="w-full">
+        <div ref={containerRef} className="mx-auto w-full max-w-[816px] overflow-hidden rounded-lg bg-white shadow-2xl">
             <Document
                 file={file}
-                onLoadSuccess={({numPages}) => setNumPages(numPages)}
+                onLoadSuccess={async (pdf) => {
+                    const next: PageSeam[] = [];
+                    for (let number = 1; number <= pdf.numPages; number++) {
+                        const page = await pdf.getPage(number);
+                        const [x0, y0, x1, y1] = page.view;
+                        const text = await page.getTextContent();
+                        const baselines = text.items.flatMap((item) =>
+                            "str" in item && item.str.trim() ? [item.transform[5]] : [],
+                        );
+                        next.push({
+                            width: x1 - x0,
+                            height: y1 - y0,
+                            top: baselines.length ? y1 - y0 - Math.max(...baselines) : 0,
+                            bottom: baselines.length ? Math.min(...baselines) : 0,
+                        });
+                    }
+                    setSeams(next);
+                }}
                 loading={<ResumePlaceholder/>}
                 error={<ResumePlaceholder message="Couldn't display the resume here. Use the Download PDF button above."/>}
                 externalLinkTarget="_blank"
-                className="flex flex-col items-center gap-6"
+                className="flex flex-col"
             >
                 {width !== undefined &&
-                    Array.from({length: numPages}, (_, i) => (
-                        <Page
-                            key={i}
-                            pageNumber={i + 1}
-                            width={width}
-                            className="overflow-hidden rounded-lg shadow-2xl"
-                        />
-                    ))}
+                    seams.map((seam, i) => {
+                        const renderedHeight = width * (seam.height / seam.width);
+                        const keep = SECTION_GAP_PT / 2;
+                        const cropTop = i === 0 ? 0 : Math.max(0, seam.top - keep) / seam.height * renderedHeight;
+                        const cropBottom = i === seams.length - 1 ? 0 : Math.max(0, seam.bottom - keep) / seam.height * renderedHeight;
+                        return (
+                            <div key={i} className="overflow-hidden" style={{height: renderedHeight - cropTop - cropBottom}}>
+                                <div style={{marginTop: -cropTop}}>
+                                    <Page pageNumber={i + 1} width={width}/>
+                                </div>
+                            </div>
+                        );
+                    })}
             </Document>
         </div>
     );
