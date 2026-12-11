@@ -81,7 +81,7 @@ export const projects = [
     {
         id: 3,
         title: "Ask me",
-        des: "LangGraph chat over this resume, a stateless MCP server for tools, hybrid search, and Google Cloud Run.",
+        des: "Gemini answers from retrieved passages. LangGraph, a stateless MCP server, hybrid search, and Google Cloud Run.",
         img: "/systems-lab.svg",
         iconLists: ["/next.svg", "/ts.svg", "/dock.svg", "/cloud.svg", "/re.svg"],
         link: "/systems-lab",
@@ -90,7 +90,7 @@ export const projects = [
     {
         id: 1,
         title: "Kovaad",
-        des: "AI conversation training for children. Next.js app and NestJS services for chat, auth, payments, and real-time voice.",
+        des: "AI conversation training for children. Next.js, NestJS, and a system prompt with a per-turn control line for each coaching reply.",
         img: "/kovaad-logo.png",
         fit: "contain",
         iconLists: ["/next.svg", "/ts.svg", "/re.svg", "/tail.svg", "/dock.svg"],
@@ -120,7 +120,7 @@ export const workExperience = [
     {
         id: 1,
         title: "Kovaad · Senior full-stack and AI",
-        desc: "Oct 2020 – present. Next.js app and NestJS services for Ko-VaaD, including chat, auth, payments, and real-time voice.",
+        desc: "Oct 2020 – present. Next.js, NestJS, and production system prompts for each coaching reply, plus chat, auth, payments, and real-time voice.",
         className: "md:col-span-2",
         thumbnail: "/exp1.svg",
     },
@@ -134,7 +134,7 @@ export const workExperience = [
     {
         id: 3,
         title: "Ask me",
-        desc: "LangGraph chat, a stateless MCP server, hybrid search, Postgres for the thread, and Google Cloud Run.",
+        desc: "Gemini answers from up to six retrieved passages. LangGraph, a stateless MCP server, hybrid search, Postgres, and Cloud Run.",
         className: "md:col-span-2",
         thumbnail: "/exp3.svg",
     },

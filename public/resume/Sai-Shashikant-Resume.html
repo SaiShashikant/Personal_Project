@@ -367,7 +367,7 @@
     <section>
       <h2>Summary</h2>
       <p class="summary">
-        Full Stack + AI Engineer with six years at Kovaad Technologies, taking an AI communication platform for neurodiverse children from early MVP to a production system used daily by trainees, guardians, therapy centers, and admins. Designs and ships features end to end: Next.js role-based dashboards, NestJS microservices on GCP Cloud Run behind Kong, real-time Socket.IO chat and voice, and multi-model LLM orchestration with LangChain and RAG. Also delivered the frontend for SEG-PACE, an enterprise procurement, pricing, and finance platform for manufacturing. Comfortable owning work from design document to deployment, with a strong focus on reliability, child safety, and well-tested code.
+        Full Stack + AI Engineer with six years at Kovaad Technologies, taking an AI communication platform for neurodiverse children from early MVP to a production system used daily by trainees, guardians, therapy centers, and admins. Designs and ships features end to end: Next.js role-based dashboards, NestJS microservices on GCP Cloud Run behind Kong, real-time Socket.IO chat and voice, and multi-model LLM orchestration with LangChain, production system prompts, and RAG. Also delivered the frontend for SEG-PACE, an enterprise procurement, pricing, and finance platform for manufacturing. Comfortable owning work from design document to deployment, with a strong focus on reliability, child safety, and well-tested code.
       </p>
     </section>
 
@@ -395,6 +395,7 @@
           <li>Orchestrated full-lifecycle platform architecture from early MVP to production, driving system design across frontend, backend, real-time systems, and GCP cloud infrastructure.</li>
           <li>Engineered real-time chat infrastructure using NestJS and Socket.IO with Redis-backed state recovery, enabling live multi-client sessions with zero message loss.</li>
           <li>Orchestrated multi-model agent workflows (Gemini, OpenAI, Anthropic) via LangChain and Pinecone vector search (RAG) over session context for continuous guided interaction.</li>
+          <li>Designed the production system prompts for live coaching: a persona, module rules with grounding constraints and right/wrong examples, and a mandatory per-turn line from the topic state machine. The service fills the template and sends it as the system message beside the child&rsquo;s turn.</li>
           <li>Integrated real-time streaming speech-to-text (Google STT and Whisper/OpenAI) and TTS pipelines into the interactive session loop.</li>
           <li>Architected role-based dashboards (Admin, Center Head, Instructor, Observer) using Next.js App Router with optimized responsive layouts and real-time UX.</li>
           <li>Deployed containerized microservices using Docker, Kong API Gateway, and GCP Cloud Run with automated CI/CD pipelines via GitHub Actions.</li>
@@ -436,6 +437,7 @@
         <ul>
           <li>Built a chat over this resume and the systems behind it: a Next.js interface, a LangGraph orchestrator, and a stateless MCP server for tools.</li>
           <li>Search mixes meaning and keywords in Pinecone, the thread is stored in Postgres, and the services run on Google Cloud Run. The site is hosted on Firebase.</li>
+          <li>The reply model is Gemini. Its system instruction is grounded on up to six retrieved passages, at temperature 0.4 with thinking turned off. Citation marks are stripped from the answer.</li>
         </ul>
       </div>
     </section>
@@ -457,7 +459,7 @@
         </tr>
         <tr>
           <th>AI &amp; Cloud</th>
-          <td>LangChain, LangGraph, Pinecone Vector DB, Gemini / OpenAI / Anthropic APIs, Google STT, Whisper, GCP (Cloud Run, Pub/Sub, Firestore), Docker, GitHub Actions, Firebase, Razorpay</td>
+          <td>Production system prompts (persona, grounding rules, per-turn control), LangChain, LangGraph, Pinecone Vector DB, Gemini / OpenAI / Anthropic APIs, Google STT, Whisper, GCP (Cloud Run, Pub/Sub, Firestore), Docker, GitHub Actions, Firebase, Razorpay</td>
         </tr>
       </table>
     </section>

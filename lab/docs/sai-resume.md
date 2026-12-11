@@ -21,6 +21,7 @@ Senior / Staff AI Systems & Full Stack Engineer with proven production experienc
 
 - **Topic of Conversation (TOC) State Machine:** Architected and implemented `TopicOrchestrationService`, a clinical conversational engine managing time-gap session decay (`continue` < 15m, `verify_continuation` 15-45m, `fresh_greeting` > 45m), 5-way turn classification (`on_topic`, `expand`, `off_topic`, `new_topic`, `minimal`), interest playlist affinity scoring, and turn budget quotas for autistic learners.
 - **LangChain Multi-Model Orchestration:** Engineered dynamic multi-provider routing across OpenAI (GPT-4o), Google (Gemini 2.5 Flash), Anthropic (Claude 3.5 Sonnet), and local models (Ollama) via `ModelManagerService`, standardizing token accounting across disparate provider metadata shapes (`usage_metadata` vs. `usage`).
+- **Production system prompts:** Designed the live coaching prompts. Each reply is a system prompt: a persona filled from the trainee and the contact, module instructions with grounding rules and right/wrong examples, and one mandatory THIS TURN line written by `TopicOrchestrationService`. The model does not choose the lesson step. Profile, event, and Pinecone recall are added beside that system message, then the child's turn. The reply is short plain text. Transcript analysis and tag generation are separate prompts and do not drive the live chat.
 - **Real-Time Speech & Audio Streaming:** Designed bidirectional WebSocket / Socket.IO streaming gateway (`transcription.gateway.ts`) with sub-200ms latency, pairing Google Cloud Speech STT with resilient OpenAI Whisper STT fallback.
 - **Clinical Safety & Red-Flag Alert Engine:** Built real-time risk factor detection (`red-flag-alert.service.ts`) extracting child turn facts, triggering instant WebSocket alerts to coaches/therapists and emergency Mailgun dispatch to guardians.
 - **Dual-Tier Memory & Retrieval:** Integrated Pinecone (`text-embedding-3-small`, 1536-dim) for multi-session dialogue recall synchronized with Firebase Firestore for structured trainee profiles and curriculum milestone logs.
@@ -47,6 +48,16 @@ Sai mainly edited the frontend. He also made a little of the backend. He did not
 
 ---
 
+## Ask me — portfolio assistant
+
+Ask me is the chat at /systems-lab on https://saishashikant-2101e.web.app. It answers from this resume and from the architecture documents. It is not the Kovaad coaching prompt.
+
+- **Model:** Gemini `gemini-3.8-flash`, called from the NestJS orchestrator on Google Cloud Run. No OpenAI key is used for the reply.
+- **System instruction:** `groundingInstruction` tells the model to answer only from retrieved passages, to name the page or product, what Sai built, the stack, and the dates, and to write several sentences when the passages have that detail. No headings, no bullet lists, and no citation ids in the reply.
+- **Retrieved context:** Up to 6 passages, each cut at 1200 characters, with citation and score. If nothing was retrieved, the model must say the indexed documents do not cover the question.
+- **Generation:** temperature 0.4, max output tokens 1024, thinking budget 0. `stripCitations` removes bracketed citation marks from the text.
+- **Thread:** LangGraph stores the thread in Postgres. Search is hybrid in Pinecone, through a stateless MCP server.
+
 ## Flagship Systems Architecture
 
 ### Autonomous AI Systems Lab (`sai-ai-systems-lab`)
@@ -66,6 +77,7 @@ Sai mainly edited the frontend. He also made a little of the backend. He did not
 
 | Category | Concrete Technologies from Workspace Codebases |
 | :--- | :--- |
+| **Prompts** | Kovaad: system prompt with persona, grounding constraints, right/wrong examples, and a per-turn control line from the topic state machine. Ask me: Gemini system instruction grounded on up to 6 retrieved passages, temperature 0.4, thinking off |
 | **Agentic AI & Orchestration** | LangGraph v1.2+, LangChain, StateGraph, PostgresSaver checkpointer, Human-in-the-Loop interrupt(), Topic of Conversation (TOC) State Engine |
 | **Model Context Protocol (MCP)** | Stateless Streamable HTTP MCP (2026-07-28 Spec), Mcp-Method header routing, SSE event streams, JSON Schema validation, Cursor / Claude Desktop integration |
 | **Retrieval & RAG** | Pinecone Vector DB, BM25 sparse lexical search, Hybrid search ($\alpha = 0.5$), AST markdown chunking, bge-reranker-v2-m3 cross-encoder |

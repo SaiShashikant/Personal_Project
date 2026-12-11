@@ -157,6 +157,7 @@ export function loadAnswerCorpus(moduleUrl = import.meta.url): SearchPassage[] {
     ...loadMarkdownCorpus(moduleUrl, '../../../docs/architecture-kovaad.md', 'architecture-kovaad'),
     ...loadMarkdownCorpus(moduleUrl, '../../../docs/architecture-seg-pace.md', 'architecture-seg-pace'),
     ...loadMarkdownCorpus(moduleUrl, '../../../docs/architecture-systems-lab.md', 'architecture-systems-lab'),
+    ...loadMarkdownCorpus(moduleUrl, '../../../docs/architecture-portfolio.md', 'architecture-portfolio'),
     ...loadMarkdownCorpus(moduleUrl, '../../../docs/whiteboard-walkthrough.md', 'whiteboard-walkthrough'),
   ];
 }

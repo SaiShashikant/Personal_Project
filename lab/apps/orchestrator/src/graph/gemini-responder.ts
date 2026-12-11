@@ -5,9 +5,9 @@ import { noteGeminiUsage } from '../trace/turn-trace.js';
 const GEMINI_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 export const GEMINI_TIMEOUT_MS = 60_000;
-const PASSAGE_LIMIT = 700;
-const PASSAGE_COUNT = 4;
-export const REPLY_MAX_OUTPUT_TOKENS = 512;
+const PASSAGE_LIMIT = 1200;
+const PASSAGE_COUNT = 6;
+export const REPLY_MAX_OUTPUT_TOKENS = 1024;
 
 export function stripCitations(text: string): string {
   return text
@@ -24,9 +24,9 @@ export function groundingInstruction(context?: RetrievedContext | null): string 
     (passage) => `[${passage.citation}] score=${passage.score.toFixed(3)}\n${passage.text.slice(0, PASSAGE_LIMIT)}`,
   );
   return [
-    'Answer like a person in the room, not like a report.',
-    'One or two sentences, under 45 words. Start with the answer.',
-    'No headings and no bullet lists. If a passage is a long list, mention a few items and stop. Do not read the list aloud.',
+    'Answer from the retrieved passages about Sai and the current portfolio project.',
+    'Include the concrete details those passages contain: the page or product, what Sai built, the stack, and the dates. Use several sentences when the passages have that detail. Do not stop at a vague summary.',
+    'No headings and no bullet lists.',
     'Do NOT include citation IDs, bracketed file paths, or file locations in the response. Answer directly in clean, natural prose.',
     'Only define or introduce Kovaad ("Ko-VaaD is an AI-powered communication and conversation training platform designed to help children with autism build real-world conversation skills (kovaad.ai)") when the user specifically asks "What is Kovaad?" or asks for an introduction/overview of the platform. For any other questions (such as specific technical features, real-time voice streaming, progress reports, state machines, architecture, latency, or metrics), answer the specific question directly without repeating or prepending this introductory description.',
     'When a passage states a total duration or count, use that figure. Do not substitute a shorter estimate.',

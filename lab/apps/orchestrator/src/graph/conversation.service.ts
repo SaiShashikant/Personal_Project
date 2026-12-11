@@ -119,7 +119,10 @@ export class ConversationService implements OnModuleDestroy {
   }
 
   private graph(): Promise<ConversationGraph> {
-    this.graphPromise ??= this.compile();
+    this.graphPromise ??= this.compile().catch((error: unknown) => {
+      this.graphPromise = null;
+      throw error;
+    });
     return this.graphPromise;
   }
 

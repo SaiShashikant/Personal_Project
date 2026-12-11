@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { loadEnv } from './load-env.js';
-import { ingestRequirementsDocument, ingestResumeDocument } from './ingest.js';
+import { ingestPortfolioProject, ingestRequirementsDocument, ingestResumeDocument } from './ingest.js';
 import { startIndexWorker } from './queue/index-queue.js';
 
 loadEnv();
@@ -16,7 +16,9 @@ const worker = startIndexWorker(redisUrl, async (job) => {
       ? ingestRequirementsDocument
       : job.documentId === 'sai-resume'
         ? ingestResumeDocument
-        : null;
+        : job.documentId === 'architecture-portfolio'
+          ? ingestPortfolioProject
+          : null;
   if (!ingest) {
     throw new Error(`Unknown document ${job.documentId}`);
   }

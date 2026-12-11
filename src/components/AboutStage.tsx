@@ -23,7 +23,7 @@ export function AboutStage() {
                     The screen, and <span className="text-purple">the system behind it</span>
                 </h1>
                 <p className="mx-auto mt-4 max-w-3xl text-balance text-sm text-white-200 sm:text-base md:text-lg">
-                    Over the last six years I have built the part people use and the part that runs it. At Kovaad that is the Next.js app and the NestJS services behind chat, auth, and payments. At SEG-PACE it is the React dashboard for procurement, pricing, and finance, plus a little of the backend behind those screens. The same stack now runs AI systems: a LangGraph that can use tools, search that mixes meaning and keywords, and deploys on Google Cloud.
+                    Over the last six years I have built the part people use and the part that runs it. At Kovaad that is the Next.js app and the NestJS services behind chat, auth, and payments. At SEG-PACE it is the React dashboard for procurement, pricing, and finance, plus a little of the backend behind those screens. The same stack now runs AI systems: system prompts for each coaching turn, and Ask me, where LangGraph retrieves passages and Gemini answers from them on Google Cloud.
                 </p>
             </div>
         );
@@ -44,7 +44,7 @@ export function AboutStage() {
                     style={{opacity: bodyOpacity, y: bodyY}}
                     className="mx-auto mt-4 max-w-3xl text-balance text-sm text-white-200 sm:text-base md:mt-6 md:text-lg"
                 >
-                    Over the last six years I have built the part people use and the part that runs it. At Kovaad that is the Next.js app and the NestJS services behind chat, auth, and payments. At SEG-PACE it is the React dashboard for procurement, pricing, and finance, plus a little of the backend behind those screens. The same stack now runs AI systems: a LangGraph that can use tools, search that mixes meaning and keywords, and deploys on Google Cloud.
+                    Over the last six years I have built the part people use and the part that runs it. At Kovaad that is the Next.js app and the NestJS services behind chat, auth, and payments. At SEG-PACE it is the React dashboard for procurement, pricing, and finance, plus a little of the backend behind those screens. The same stack now runs AI systems: system prompts for each coaching turn, and Ask me, where LangGraph retrieves passages and Gemini answers from them on Google Cloud.
                 </motion.p>
                 <motion.div style={{opacity: chipsOpacity, y: chipsY}} className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-2">
                     {["Kovaad · the app", "SEG-PACE · the screens", "Ask me · the answers"].map((label) => (

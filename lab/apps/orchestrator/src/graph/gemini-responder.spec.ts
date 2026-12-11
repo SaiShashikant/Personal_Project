@@ -38,7 +38,7 @@ describe('gemini responder', () => {
       systemInstruction: { parts: { text: string }[] };
       generationConfig: { maxOutputTokens: number };
     };
-    expect(body.systemInstruction.parts[0]?.text).toContain('under 45 words');
+    expect(body.systemInstruction.parts[0]?.text).toContain('current portfolio project');
     expect(body.generationConfig.maxOutputTokens).toBe(REPLY_MAX_OUTPUT_TOKENS);
     expect(body.systemInstruction.parts[0]?.text).toContain('total duration');
     expect(body.systemInstruction.parts[0]?.text).toContain('project-requirements#checkpoint');

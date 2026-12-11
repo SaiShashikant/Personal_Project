@@ -74,20 +74,18 @@ export const Footer = () => {
                     </Link>
                 </div>
                 <div className="flex items-center md:gap-3 md:mt-0 mt-5 gap-6">
-                    {socialMedia.map((profile, index) => (
-                        <motion.a
+                    {socialMedia.map((profile) => (
+                        <a
                             target="_blank"
                             href={profile.link}
                             rel="noopener noreferrer"
                             key={profile.id}
-                            style={reduce ? undefined : {opacity: rowOpacity, y: rowY}}
-                            transition={{delay: index * 0.08}}
-                            whileHover={reduce ? undefined : {y: -6, scale: 1.08}}
+                            className="inline-flex motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-105"
                         >
                             <div className="w-10 h-10 cursor-pointer flex justify-center items-center backdrop-filter backdrop-blur-lg saturate-180 bg-opacity-75 bg-black-200 rounded-lg border border-black-300 transition duration-300 hover:border-cyan-300/70 hover:shadow-[0_0_18px_rgba(34,211,238,0.35)]">
                                 <img src={profile.img} alt={profile.img} width={20} height={20}/>
                             </div>
-                        </motion.a>
+                        </a>
                     ))}
                 </div>
             </motion.div>

@@ -43,6 +43,10 @@ export async function ingestSystemsLabArchitecture(): Promise<number> {
   return ingestRepoMarkdown('architecture-systems-lab', '../../../docs/architecture-systems-lab.md');
 }
 
+export async function ingestPortfolioProject(): Promise<number> {
+  return ingestRepoMarkdown('architecture-portfolio', '../../../docs/architecture-portfolio.md');
+}
+
 export async function ingestWhiteboardWalkthrough(): Promise<number> {
   return ingestRepoMarkdown('whiteboard-walkthrough', '../../../docs/whiteboard-walkthrough.md');
 }
@@ -54,6 +58,7 @@ export async function ingestAllDocumentation(): Promise<Record<string, number>> 
     kovaad: await ingestKovaadArchitecture(),
     segPace: await ingestSegPaceArchitecture(),
     systemsLab: await ingestSystemsLabArchitecture(),
+    portfolio: await ingestPortfolioProject(),
     whiteboard: await ingestWhiteboardWalkthrough(),
   };
   return counts;

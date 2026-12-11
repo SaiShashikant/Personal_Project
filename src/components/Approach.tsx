@@ -46,7 +46,7 @@ export const Approach = () => {
                 <Card
                     title="Add AI where it helps"
                     icon={<AceternityIcon order={"Phase 3"}/>}
-                    description="LangGraph for multi-step work, search that mixes meaning and keywords, and real-time voice. Then I keep the live system fast."
+                    description="At Kovaad, a system prompt and a per-turn control line shape each reply. On this site, LangGraph retrieves passages and Gemini answers from them."
                 >
                     <CanvasRevealEffect
                         animationSpeed={3}
